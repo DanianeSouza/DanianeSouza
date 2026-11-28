@@ -1,22 +1,23 @@
 """Gera as imagens SVG e o README do perfil (PT, EN, ES e FR) com a paleta do mundo animado.
 
-Fontes: Space Mono (títulos, nomes e código) e Plus Jakarta Sans (texto), embutidas em cada SVG.
+Fonte: a mesma do GitHub (fonte do sistema), para o perfil ficar todo igual.
 Uso: python generator/readme_assets.py  (a partir da raiz do repositório)
-Precisa de: fonttools e brotli (pip install fonttools brotli) e das fontes em generator/fonte/.
+Precisa de: fonttools (pip install fonttools) e de generator/fonte/NotoSans.ttf (só para medir texto).
 """
-import base64, io, re
+import re
 from pathlib import Path
 from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
-from fontTools import subset
 
 RAIZ = Path(__file__).resolve().parent.parent
 PASTA_FONTES = RAIZ / 'generator' / 'fonte'
-# peso no SVG -> ficheiro da fonte (e eixo de peso, se for variável)
-#   700 = títulos e nomes (Space Mono Bold), 400 = texto (Plus Jakarta Sans), 401 = código (Space Mono)
-FONTES = {700: ('SpaceMono-Bold.ttf', None), 400: ('PlusJakartaSans.ttf', 500), 401: ('SpaceMono-Regular.ttf', None)}
 SAIDA = RAIZ / 'assets' / 'readme'
 SAIDA.mkdir(parents=True, exist_ok=True)
+# As imagens usam a mesma fonte do GitHub (a fonte do sistema de quem visita), por isso não se embute nada.
+# A Noto Sans (uma das fontes dessa lista) serve só para medir larguras de texto, com uma pequena folga.
+FONTE_GITHUB = '-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,&quot;Noto Sans&quot;,Helvetica,Arial,sans-serif'
+FONTE_CODIGO = 'ui-monospace,SFMono-Regular,&quot;SF Mono&quot;,Menlo,Consolas,&quot;Liberation Mono&quot;,monospace'
+FOLGA = 1.03
 
 # Paleta tirada do mundo animado
 C = dict(
@@ -25,37 +26,16 @@ C = dict(
     roxo='#6b55b5', tinta='#3d2f6e', suave='#7a6aa8', lua='#ffe9a8', lua2='#fff6d6',
     branco='#fffafc', noite='#2e2466', noite2='#4b3a8f',
 )
-CARACTERES = ''.join(chr(c) for c in range(32, 127)) + 'ÀÁÂÃÇÉÊÍÓÔÕÚàáâãçéêíóôõú·–—→«»“”’…•èëîïûùüñ¿¡œÈ'
 
-# ---------- fonte: instâncias regular/negrito, métricas e woff2 embutido ----------
-_INST = {}
-def instancia(peso):
-    if peso not in _INST:
-        ficheiro, eixo = FONTES[peso]
-        f = TTFont(str(PASTA_FONTES / ficheiro))
-        _INST[peso] = instancer.instantiateVariableFont(f, {'wght': eixo}) if eixo else f
-    return _INST[peso]
-
-_WOFF = {}
-def woff2(peso, texto):
-    # fonte só com os caracteres usados em cada imagem, para os SVG ficarem leves
-    chave = (peso, texto)
-    if chave not in _WOFF:
-        f = TTFont(); b = io.BytesIO(); instancia(peso).save(b); b.seek(0); f = TTFont(b)
-        o = subset.Options(); o.flavor = 'woff2'; o.layout_features = ['*']
-        sb = subset.Subsetter(o); sb.populate(text=texto); sb.subset(f)
-        f.flavor = 'woff2'; out = io.BytesIO(); f.save(out)
-        _WOFF[chave] = base64.b64encode(out.getvalue()).decode()
-    return _WOFF[chave]
 
 METRICAS = {}
 for peso in (400, 700):
-    f = instancia(peso)
+    f = instancer.instantiateVariableFont(TTFont(str(PASTA_FONTES / 'NotoSans.ttf')), {'wght': 600 if peso == 700 else 400, 'wdth': 100})
     METRICAS[peso] = (f.getBestCmap(), f['hmtx'], f['head'].unitsPerEm)
 
 def largura(txt, tam, peso=400):
     cmap, hmtx, upm = METRICAS[peso]
-    return sum(hmtx[cmap.get(ord(ch), cmap[ord('?')])][0] for ch in txt) * tam / upm
+    return sum(hmtx[cmap.get(ord(ch), cmap[ord('?')])][0] for ch in txt) * tam / upm * FOLGA
 
 def quebrar(txt, tam, maxw, peso=400):
     linhas, atual = [], ''
@@ -66,22 +46,12 @@ def quebrar(txt, tam, maxw, peso=400):
     return linhas + [atual]
 
 def estilo(extra=''):
-    return '<style>@@FONTE@@text{font-family:P,sans-serif}' + extra + '</style>'
-
-def _fontes(svg):
-    import html
-    textos = re.findall(r'<text([^>]*)>(.*?)</text>', svg)
-    usados = {700: set(), 400: set()}
-    for attrs, txt in textos:
-        usados[700 if 'font-weight="700"' in attrs else 400].update(html.unescape(txt))
-    return ''.join(f"@font-face{{font-family:P;font-weight:{p};src:url(data:font/woff2;base64,{woff2(p, ''.join(sorted(c)))}) format('woff2')}}"
-                   for p, c in usados.items() if c)
+    return '<style>text{font-family:' + FONTE_GITHUB.replace('&quot;', "'") + '}text[font-weight="700"]{font-weight:600}' + extra + '</style>'
 
 def esc(t):
     return t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 
 def guardar(nome, svg):
-    svg = svg.replace('@@FONTE@@', _fontes(svg))
     (SAIDA / nome).parent.mkdir(parents=True, exist_ok=True)
     (SAIDA / nome).write_text(svg, encoding='utf-8')
     pass
@@ -529,7 +499,7 @@ def codigo(l, m):
     borda = f' stroke="{cor["borda"]}" stroke-width="2"' if cor['borda'] else ''
     p1, p2, p3 = cor['pontos']
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="daniane.ts">'
-           '<style>@@CODIGO@@text{font:14px M,ui-monospace,Consolas,Menlo,monospace}'
+           '<style>text{font-size:14px;font-family:' + FONTE_CODIGO.replace('&quot;', "'") + '}'
            + ''.join(f'.{k}{{fill:{cor[k]}}}' for k in ['ln', 'k', 'v', 't', 'f', 's', 'p', 'm', 'c'])
            + ''.join(css)
            + f'@keyframes blink{{0%,49%{{opacity:1}}50%,100%{{opacity:0}}}}.cur{{animation:blink 1s step-end infinite;fill:{cor["m"]}}}'
@@ -540,8 +510,6 @@ def codigo(l, m):
            f'<text x="{W/2}" y="25" text-anchor="middle" fill="{cor["c"]}" style="font-size:13px">daniane.ts</text>'
            + ''.join(corpo)
            + f'<rect class="cur" x="{X0 + sum(len(s) for s, _ in L[ult]) * CH + 4:.1f}" y="{Y0 + ult * LH - 15}" width="8" height="18"/></svg>')
-    chars = ''.join(sorted(set(_h.unescape(re.sub(r'<[^>]+>', '', ''.join(re.findall(r'<text[^>]*>.*?</text>', svg)))))))
-    svg = svg.replace('@@CODIGO@@', f"@font-face{{font-family:M;src:url(data:font/woff2;base64,{woff2(401, chars)}) format('woff2')}}")
     destino = SAIDA / m / l / 'codigo.svg'
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_text(svg, encoding='utf-8')
@@ -606,7 +574,7 @@ def corpo(l, desc_ferr, cartoes):
     """Tudo o que muda com a língua."""
     t, m, pre = T[l], 'auto', ''
     loc_stats, loc_streak = STATS_LOCALE[l]
-    dig = lambda p: ('https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans&weight=600&size=24&duration=3500&pause=900'
+    dig = lambda p: ('https://readme-typing-svg.demolab.com?font=Noto+Sans&weight=600&size=24&duration=3500&pause=900'
                      f'&color={p["digitar"]}&center=true&vCenter=true&width=680&lines='
                      + ';'.join(quote(s, safe='').replace('%20', '+') for s in t['digitar']))
     visitas = lambda p: f'https://komarev.com/ghpvc/?username=DanianeSouza&color={p["visitas"]}&style=for-the-badge&label={quote(t["visitas"])}'
