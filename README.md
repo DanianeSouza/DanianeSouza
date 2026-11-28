@@ -4,13 +4,12 @@
 </p>
 
 <p align="center">
-  <a href="https://danianesouza.github.io">
+  <a href="https://github.com/DanianeSouza">
     <img src="https://readme-typing-svg.demolab.com?font=Poppins&weight=500&size=22&duration=3500&pause=900&color=4F8CFF&center=true&vCenter=true&width=640&lines=Junior+Software+Developer;PHP+%C2%B7+Laravel+%C2%B7+C%23+%C2%B7+TypeScript+%C2%B7+React+%C2%B7+Flutter;Sempre+a+criar+algo+novo;%C3%80+procura+de+est%C3%A1gio+curricular+em+2027" alt="Typing SVG">
   </a>
 </p>
 
 <p align="center">
-  <a href="https://danianesouza.github.io"><img src="https://img.shields.io/badge/Portfolio-1a27a8?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio"></a>
   <a href="https://www.linkedin.com/in/daniane-souza-951142231/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
   <img src="https://komarev.com/ghpvc/?username=DanianeSouza&color=1a27a8&style=for-the-badge&label=VISITAS" alt="Visitas">
 </p>
@@ -75,15 +74,23 @@ línguas:       Português · Espanhol · Inglês
 | Processo | Git · GitHub Projects · Scrum · Waterfall / SRS · UML (draw.io) · Figma |
 </details>
 
-## Na linha de montagem
+## Projetos em destaque
 
 | Projeto | O que é | Stack | Papel |
 |---|---|---|---|
+| [GameCat](https://github.com/DanianeSouza/GameCat) | Catálogo de jogos com reviews, API, 2FA e RGPD; 312 testes automáticos | Laravel · PHP · React · MySQL · Playwright | Individual |
+| [API de Encomendas](https://github.com/DanianeSouza/API-Encomendas-Grupo-Indian-Lab) | API REST com JWT e pipeline de segurança (DevSecOps) | Node.js · Express · GitHub Actions | Team leader (5) |
+| [Clínica Veterinária](https://github.com/DanianeSouza/clinica-veterinaria-csharp) | Gestão de donos, animais, consultas e estatísticas em 3 camadas | C# · Windows Forms · SQL Server | Team leader (4) |
 | [Gestão de Biblioteca](https://github.com/DanianeSouza/Software_de_Gest-o_de_Biblioteca) | App para uma biblioteca municipal: coleção, leitores, empréstimos | Flutter · BLoC · Supabase | Team leader (4) |
-| Alojamento Estudantes ISTEC | Liga estudantes a quartos perto do campus | Laravel · Inertia · React · MySQL | Team leader (4) |
-| GameCat | Catálogo de jogos com avaliações | Laravel · MySQL · React | Individual |
-| [Novelo](https://github.com/DanianeSouza/Projeto_Novelo) · [Cartucho](https://github.com/DanianeSouza/Projeto_Cartucho) | Jogos com defeitos propositados para QA | HTML · CSS · JS | Individual |
-| RPG de ação 2D | Pixel art, combate em tempo real e modo automático | em curso | Pessoal |
+| [Aventura de Yuta](https://github.com/DanianeSouza/Aventura_de_Yuta) · [jogar](https://danianesouza.github.io/Aventura_de_Yuta/) | Puzzle por turnos com 100 fases geradas e validadas por BFS | HTML · CSS · JavaScript · Canvas | Individual |
+| MMORPG 2D | RPG de ação em pixel art para PC e telemóvel | em desenvolvimento | Pessoal · privado |
+
+## Em desenvolvimento
+
+Estou a criar o meu próprio **MMORPG 2D em pixel art**, para PC e telemóvel: combate de ação em tempo real
+com modo automático, classes de heróis inspiradas em criaturas místicas, pets, equipamento, chefes de região
+e, mais à frente, arena e cidade multijogador num servidor próprio. Faço o design do jogo, os sistemas e o código,
+e a arte é feita em pixel art. O código é privado porque vai ser um jogo a sério, mas posso mostrá-lo em entrevista.
 
 ## Estatísticas
 
