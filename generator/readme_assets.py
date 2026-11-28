@@ -1,8 +1,8 @@
-"""Gera as imagens SVG do README do perfil com a paleta e a fonte em pixel do mundo.
+"""Gera as imagens SVG e o README do perfil (PT, EN, ES e FR) com a paleta do mundo animado.
 
-Gera também os READMEs em PT, EN, ES e FR (README.md e i18n/README.<língua>.md).
+Fontes: Space Mono (títulos, nomes e código) e Plus Jakarta Sans (texto), embutidas em cada SVG.
 Uso: python generator/readme_assets.py  (a partir da raiz do repositório)
-Precisa de: fonttools e brotli (pip install fonttools brotli) e da fonte em generator/fonte/.
+Precisa de: fonttools e brotli (pip install fonttools brotli) e das fontes em generator/fonte/.
 """
 import base64, io, re
 from pathlib import Path
@@ -11,7 +11,10 @@ from fontTools.varLib import instancer
 from fontTools import subset
 
 RAIZ = Path(__file__).resolve().parent.parent
-FONTE = RAIZ / 'generator' / 'fonte' / 'PixelifySans.ttf'
+PASTA_FONTES = RAIZ / 'generator' / 'fonte'
+# peso no SVG -> ficheiro da fonte (e eixo de peso, se for variável)
+#   700 = títulos e nomes (Space Mono Bold), 400 = texto (Plus Jakarta Sans), 401 = código (Space Mono)
+FONTES = {700: ('SpaceMono-Bold.ttf', None), 400: ('PlusJakartaSans.ttf', 500), 401: ('SpaceMono-Regular.ttf', None)}
 SAIDA = RAIZ / 'assets' / 'readme'
 SAIDA.mkdir(parents=True, exist_ok=True)
 
@@ -28,7 +31,9 @@ CARACTERES = ''.join(chr(c) for c in range(32, 127)) + 'ÀÁÂÃÇÉÊÍÓÔÕÚ
 _INST = {}
 def instancia(peso):
     if peso not in _INST:
-        _INST[peso] = instancer.instantiateVariableFont(TTFont(str(FONTE)), {'wght': peso})
+        ficheiro, eixo = FONTES[peso]
+        f = TTFont(str(PASTA_FONTES / ficheiro))
+        _INST[peso] = instancer.instantiateVariableFont(f, {'wght': eixo}) if eixo else f
     return _INST[peso]
 
 _WOFF = {}
@@ -61,15 +66,16 @@ def quebrar(txt, tam, maxw, peso=400):
     return linhas + [atual]
 
 def estilo(extra=''):
-    return '<style>@@FONTE@@text{font-family:P,monospace}' + extra + '</style>'
+    return '<style>@@FONTE@@text{font-family:P,sans-serif}' + extra + '</style>'
 
 def _fontes(svg):
     import html
-    usados = ''.join(sorted(set(html.unescape(''.join(re.findall(r'<text[^>]*>(.*?)</text>', svg))))))
-    if not usados:
-        return ''
-    return ''.join(f"@font-face{{font-family:P;font-weight:{p};src:url(data:font/woff2;base64,{woff2(p, usados)}) format('woff2')}}"
-                   for p in (400, 700))
+    textos = re.findall(r'<text([^>]*)>(.*?)</text>', svg)
+    usados = {700: set(), 400: set()}
+    for attrs, txt in textos:
+        usados[700 if 'font-weight="700"' in attrs else 400].update(html.unescape(txt))
+    return ''.join(f"@font-face{{font-family:P;font-weight:{p};src:url(data:font/woff2;base64,{woff2(p, ''.join(sorted(c)))}) format('woff2')}}"
+                   for p, c in usados.items() if c)
 
 def esc(t):
     return t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
@@ -366,13 +372,14 @@ def ferramentas(l, m):
     W, LH = 960, 50
     H = 20 + LH * len(GRUPOS)
     linhas, desc = '', []
+    x0 = 20 + max(largura(g, 17, 700) for g in T[l]['grupos']) + 26
     for i, ((cor, itens), grupo) in enumerate(zip(GRUPOS, T[l]['grupos'])):
         cor = p['chips'][cor_i(cor)]
         itens = [it.format(testes_bloc=T[l]['testes_bloc']) for it in itens]
         desc.append(grupo + ': ' + ', '.join(itens))
         y = 14 + i * LH
-        linhas += f'<text x="20" y="{y+25}" font-size="18" font-weight="700" fill="{p["suave"]}">{esc(grupo)}</text>'
-        x = 200
+        linhas += f'<text x="20" y="{y+25}" font-size="17" font-weight="700" fill="{p["suave"]}">{esc(grupo)}</text>'
+        x = x0
         for it in itens:
             w = largura(it, 17) + 26
             linhas += (f'<rect x="{x}" y="{y+4}" width="{w:.0f}" height="30" rx="8" fill="{cor}"/>'
@@ -522,7 +529,7 @@ def codigo(l, m):
     borda = f' stroke="{cor["borda"]}" stroke-width="2"' if cor['borda'] else ''
     p1, p2, p3 = cor['pontos']
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="daniane.ts">'
-           '<style>text{font:14px ui-monospace,"Cascadia Code","Fira Code",Consolas,Menlo,monospace}'
+           '<style>@@CODIGO@@text{font:14px M,ui-monospace,Consolas,Menlo,monospace}'
            + ''.join(f'.{k}{{fill:{cor[k]}}}' for k in ['ln', 'k', 'v', 't', 'f', 's', 'p', 'm', 'c'])
            + ''.join(css)
            + f'@keyframes blink{{0%,49%{{opacity:1}}50%,100%{{opacity:0}}}}.cur{{animation:blink 1s step-end infinite;fill:{cor["m"]}}}'
@@ -533,6 +540,8 @@ def codigo(l, m):
            f'<text x="{W/2}" y="25" text-anchor="middle" fill="{cor["c"]}" style="font-size:13px">daniane.ts</text>'
            + ''.join(corpo)
            + f'<rect class="cur" x="{X0 + sum(len(s) for s, _ in L[ult]) * CH + 4:.1f}" y="{Y0 + ult * LH - 15}" width="8" height="18"/></svg>')
+    chars = ''.join(sorted(set(_h.unescape(re.sub(r'<[^>]+>', '', ''.join(re.findall(r'<text[^>]*>.*?</text>', svg)))))))
+    svg = svg.replace('@@CODIGO@@', f"@font-face{{font-family:M;src:url(data:font/woff2;base64,{woff2(401, chars)}) format('woff2')}}")
     destino = SAIDA / m / l / 'codigo.svg'
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_text(svg, encoding='utf-8')
@@ -597,7 +606,7 @@ def corpo(l, desc_ferr, cartoes):
     """Tudo o que muda com a língua."""
     t, m, pre = T[l], 'auto', ''
     loc_stats, loc_streak = STATS_LOCALE[l]
-    dig = lambda p: ('https://readme-typing-svg.demolab.com?font=Pixelify+Sans&weight=500&size=24&duration=3500&pause=900'
+    dig = lambda p: ('https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans&weight=600&size=24&duration=3500&pause=900'
                      f'&color={p["digitar"]}&center=true&vCenter=true&width=680&lines='
                      + ';'.join(quote(s, safe='').replace('%20', '+') for s in t['digitar']))
     visitas = lambda p: f'https://komarev.com/ghpvc/?username=DanianeSouza&color={p["visitas"]}&style=for-the-badge&label={quote(t["visitas"])}'
