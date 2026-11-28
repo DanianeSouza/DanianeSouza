@@ -1,31 +1,22 @@
-<!-- ===================== CABEÇALHO ANIMADO ===================== -->
+<!-- Imagens geradas por generator/readme_assets.py com a paleta e a fonte em pixel do mundo animado -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&height=220&color=0:1a27a8,100:4f8cff&text=Daniane%20Souza&fontColor=ffffff&fontSize=60&fontAlignY=38&desc=Junior%20Software%20Developer%20%C2%B7%20Porto&descAlignY=60&descSize=20&animation=twinkling" alt="Daniane Souza" width="100%">
+  <img src="assets/readme/cabecalho.svg" alt="Daniane Souza, Junior Software Developer em Porto" width="100%">
 </p>
 
 <p align="center">
-  <a href="https://github.com/DanianeSouza">
-    <img src="https://readme-typing-svg.demolab.com?font=Poppins&weight=500&size=22&duration=3500&pause=900&color=4F8CFF&center=true&vCenter=true&width=640&lines=Junior+Software+Developer;PHP+%C2%B7+Laravel+%C2%B7+C%23+%C2%B7+TypeScript+%C2%B7+React+%C2%B7+Flutter;Sempre+a+criar+algo+novo;%C3%80+procura+de+est%C3%A1gio+curricular+em+2027" alt="Typing SVG">
-  </a>
+  <img src="https://readme-typing-svg.demolab.com?font=Pixelify+Sans&weight=500&size=24&duration=3500&pause=900&color=E86FA3&center=true&vCenter=true&width=680&lines=Junior+Software+Developer;PHP+%C2%B7+Laravel+%C2%B7+C%23+%C2%B7+TypeScript+%C2%B7+React+%C2%B7+Flutter;Sempre+a+criar+algo+novo;%C3%80+procura+de+est%C3%A1gio+curricular+em+2027" alt="Junior Software Developer. PHP, Laravel, C#, TypeScript, React, Flutter. Sempre a criar algo novo. À procura de estágio curricular em 2027.">
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/daniane-souza-951142231/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
-  <img src="https://komarev.com/ghpvc/?username=DanianeSouza&color=1a27a8&style=for-the-badge&label=VISITAS" alt="Visitas">
+  <a href="https://www.linkedin.com/in/daniane-souza-951142231/"><img src="https://img.shields.io/badge/LinkedIn-Daniane_Souza-C9B6F0?style=for-the-badge&logo=linkedin&logoColor=3D2F6E&labelColor=F7C6D9" alt="LinkedIn"></a>
+  <img src="https://komarev.com/ghpvc/?username=DanianeSouza&color=c9b6f0&style=for-the-badge&label=VISITAS" alt="Visitas ao perfil">
 </p>
 
 <p align="center">
-  <img src="assets/code.svg" alt="daniane.ts — perfil em código" width="720">
+  <img src="assets/code.svg" alt="daniane.ts: o meu perfil escrito em TypeScript" width="720">
 </p>
 
-<!-- ===================== BANNER EM PIXEL ART =====================
-  Cria no PixelLab um GIF teu (ex.: "pixel art girl coding at a cozy desk at night, plants and monitors,
-  soft lights, looping animation"), guarda-o em assets/banner.gif
-  neste repositório e apaga as marcas de comentário à volta da linha abaixo.
-<p align="center"><img src="assets/banner.gif" alt="Daniane a programar" width="100%"></p>
--->
-
-## Sobre mim
+<img src="assets/readme/titulo-sobre.svg" alt="Sobre mim" width="100%">
 
 Sou proativa, gosto de desafios e trabalho bem em equipa. Gosto de criar coisas novas e procuro sempre levar
 criatividade e imaginação para o código. Estudo **Desenvolvimento de Software no ISTEC Porto** e aqui guardo os
@@ -41,72 +32,58 @@ my projects. More than getting it right the first time, I want to learn from my 
 </details>
 
 ```yaml
-base:          Porto, Portugal 
+base:          Porto, Portugal
 a_estudar:     CTeSP Desenvolvimento de Software @ ISTEC Porto (2025 – 2027)
 a_procurar:    Estágio curricular de 6 meses (2027) · Developer Júnior
 línguas:       Português · Espanhol · Inglês
 ```
 
-## Ferramentas
+<img src="assets/readme/titulo-ferramentas.svg" alt="Ferramentas" width="100%">
 
 <p align="center">
-  <img src="https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP"> <img src="https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel"> <img src="https://img.shields.io/badge/C%23-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt="C#"> <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript"> <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
-<br>
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5"> <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3"> <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React"> <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js"> <img src="https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter"> <img src="https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white" alt="Dart">
-<br>
-  <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL"> <img src="https://img.shields.io/badge/SQL_Server-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white" alt="SQL Server"> <img src="https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black" alt="Firebase"> <img src="https://img.shields.io/badge/Supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase">
-<br>
-  <img src="https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white" alt="Postman"> <img src="https://img.shields.io/badge/Insomnia-4000BF?style=for-the-badge&logo=insomnia&logoColor=white" alt="Insomnia"> <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git"> <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub">
+  <img src="assets/readme/ferramentas.svg" alt="Linguagens: PHP, C#, JavaScript, TypeScript, Dart, HTML, CSS, SQL. Frameworks: Laravel, React, Node.js, Express, Inertia, Bootstrap. Mobile: Flutter, BLoC/Cubit, Clean Architecture. Dados: MySQL, SQL Server, Supabase, Firebase. Qualidade e APIs: PHPUnit, Playwright, testes BLoC, Postman, Insomnia. Processo: Git, GitHub Actions, Scrum, UML, Figma." width="100%">
 </p>
 
-<details>
-<summary><b>Skills & Technologies</b></summary>
-<br>
+<img src="assets/readme/titulo-projetos.svg" alt="Projetos em destaque" width="100%">
 
-| Área | Tecnologias |
-|---|---|
-| Linguagens | PHP · C# · JavaScript · TypeScript · Dart · HTML · CSS · SQL |
-| Frameworks | Laravel (Blade, Inertia) · React · Node.js · Bootstrap |
-| Mobile | Flutter · Dart · BLoC / Cubit · Clean Architecture |
-| Dados | MySQL · SQL Server · Supabase · Firebase |
-| APIs | Postman · Insomnia |
-| Qualidade | Testes de software · testes BLoC · caça a defeitos · revisão de código |
-| Processo | Git · GitHub Projects · Scrum · Waterfall / SRS · UML (draw.io) · Figma |
-</details>
+<p align="center">
+  <a href="https://github.com/DanianeSouza/GameCat"><img src="assets/readme/projeto-gamecat.svg" alt="GameCat: catálogo de jogos em Laravel e React, com 312 testes automáticos" width="49%"></a>
+  <a href="https://github.com/DanianeSouza/API-Encomendas-Grupo-Indian-Lab"><img src="assets/readme/projeto-encomendas.svg" alt="API de Encomendas: API REST com JWT e DevSecOps" width="49%"></a>
+  <a href="https://github.com/DanianeSouza/clinica-veterinaria-csharp"><img src="assets/readme/projeto-veterinaria.svg" alt="Clínica Veterinária: C#, Windows Forms e SQL Server" width="49%"></a>
+  <a href="https://github.com/DanianeSouza/Software_de_Gest-o_de_Biblioteca"><img src="assets/readme/projeto-biblioteca.svg" alt="Gestão de Biblioteca: Flutter, BLoC e Supabase" width="49%"></a>
+  <a href="https://github.com/DanianeSouza/Aventura_de_Yuta"><img src="assets/readme/projeto-yuta.svg" alt="Aventura de Yuta: puzzle por turnos em JavaScript" width="49%"></a>
+  <a href="https://github.com/DanianeSouza/Projeto_PAM"><img src="assets/readme/projeto-dcats.svg" alt="Games DCats: app Flutter com API RAWG e Firebase" width="49%"></a>
+  <a href="https://github.com/DanianeSouza/Projeto_Novelo"><img src="assets/readme/projeto-novelo.svg" alt="Novelo: bichinho virtual em JavaScript" width="49%"></a>
+  <a href="https://github.com/DanianeSouza/Projeto_Cartucho"><img src="assets/readme/projeto-cartucho.svg" alt="Cartucho 4 em 1: quatro jogos de arcada em JavaScript" width="49%"></a>
+</p>
 
-## Projetos em destaque
+<p align="center">
+  <b>Jogar no browser:</b>
+  <a href="https://danianesouza.github.io/Aventura_de_Yuta/">Aventura de Yuta</a> ·
+  <a href="https://danianesouza.github.io/Projeto_Novelo/">Novelo</a> ·
+  <a href="https://danianesouza.github.io/Projeto_Cartucho/">Cartucho 4 em 1</a>
+</p>
 
-| Projeto | O que é | Stack | Papel |
-|---|---|---|---|
-| [GameCat](https://github.com/DanianeSouza/GameCat) | Catálogo de jogos com reviews, API, 2FA e RGPD; 312 testes automáticos | Laravel · PHP · React · MySQL · Playwright | Individual |
-| [API de Encomendas](https://github.com/DanianeSouza/API-Encomendas-Grupo-Indian-Lab) | API REST com JWT e pipeline de segurança (DevSecOps) | Node.js · Express · GitHub Actions | Team leader (5) |
-| [Clínica Veterinária](https://github.com/DanianeSouza/clinica-veterinaria-csharp) | Gestão de donos, animais, consultas e estatísticas em 3 camadas | C# · Windows Forms · SQL Server | Team leader (4) |
-| [Gestão de Biblioteca](https://github.com/DanianeSouza/Software_de_Gest-o_de_Biblioteca) | App para uma biblioteca municipal: coleção, leitores, empréstimos | Flutter · BLoC · Supabase | Team leader (4) |
-| [Aventura de Yuta](https://github.com/DanianeSouza/Aventura_de_Yuta) · [jogar](https://danianesouza.github.io/Aventura_de_Yuta/) | Puzzle por turnos com 100 fases geradas e validadas por BFS | HTML · CSS · JavaScript · Canvas | Individual |
-| MMORPG 2D | RPG de ação em pixel art para PC e telemóvel | em desenvolvimento | Pessoal · privado |
-
-## Em desenvolvimento
+<img src="assets/readme/titulo-dev.svg" alt="Em desenvolvimento" width="100%">
 
 Estou a criar o meu próprio **MMORPG 2D em pixel art**, para PC e telemóvel: combate de ação em tempo real
 com modo automático, classes de heróis inspiradas em criaturas místicas, pets, equipamento, chefes de região
 e, mais à frente, arena e cidade multijogador num servidor próprio. Faço o design do jogo, os sistemas e o código,
 e a arte é feita em pixel art. O código é privado porque vai ser um jogo a sério, mas posso mostrá-lo em entrevista.
 
-## Estatísticas
+<img src="assets/readme/titulo-stats.svg" alt="Estatísticas" width="100%">
 
 <p align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=DanianeSouza&show_icons=true&hide_border=true&theme=tokyonight&bg_color=0d1117&title_color=4f8cff&icon_color=4f8cff" alt="Estatísticas">
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=DanianeSouza&layout=compact&hide_border=true&theme=tokyonight&bg_color=0d1117&title_color=4f8cff" alt="Linguagens">
+  <img height="165" src="https://github-readme-stats.vercel.app/api?username=DanianeSouza&show_icons=true&hide_border=true&border_radius=16&bg_color=fffafc&title_color=e86fa3&text_color=3d2f6e&icon_color=6b55b5&ring_color=c9b6f0" alt="Estatísticas do GitHub">
+  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=DanianeSouza&layout=compact&hide_border=true&border_radius=16&bg_color=fffafc&title_color=e86fa3&text_color=3d2f6e" alt="Linguagens mais usadas">
 </p>
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=DanianeSouza&hide_border=true&theme=tokyonight&background=0d1117&ring=4f8cff&fire=4f8cff&currStreakLabel=4f8cff" alt="Sequência de contribuições">
+  <img src="https://streak-stats.demolab.com?user=DanianeSouza&hide_border=true&border_radius=16&background=FFFAFC&ring=C9B6F0&fire=E86FA3&currStreakLabel=E86FA3&sideLabels=6B55B5&currStreakNum=3D2F6E&sideNums=3D2F6E&dates=7A6AA8&stroke=F7C6D9" alt="Sequência de contribuições">
 </p>
+
+<img src="assets/readme/titulo-mundo.svg" alt="O meu mundo de contribuições" width="100%">
 
 <!-- Mundo de sonho: gerado por generator/mundo.mjs a partir das minhas contribuições (de dia ou de noite, conforme a hora de Lisboa) -->
 <p align="center">
   <img src="https://raw.githubusercontent.com/DanianeSouza/DanianeSouza/output/mundo.svg" alt="Uma menina de pijama passeia pelo jardim das minhas contribuições no GitHub" width="100%">
-</p>
-
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&height=110&section=footer&color=0:4f8cff,100:1a27a8" width="100%" alt="">
 </p>
