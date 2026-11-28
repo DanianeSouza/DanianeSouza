@@ -5,13 +5,12 @@
 
 <p align="center">
   <a href="https://danianesouza.github.io">
-    <img src="https://readme-typing-svg.demolab.com?font=Poppins&weight=500&size=22&duration=3500&pause=900&color=4F8CFF&center=true&vCenter=true&width=640&lines=Da+qualidade+aeron%C3%A1utica+para+a+qualidade+de+software;Laravel+%C2%B7+React+%C2%B7+Flutter+%C2%B7+QA;%C3%80+procura+de+est%C3%A1gio+curricular+em+2027;From+aircraft+quality+to+software+quality" alt="Typing SVG">
+    <img src="https://readme-typing-svg.demolab.com?font=Poppins&weight=500&size=22&duration=3500&pause=900&color=4F8CFF&center=true&vCenter=true&width=640&lines=Junior+Software+Developer;PHP+%C2%B7+Laravel+%C2%B7+C%23+%C2%B7+TypeScript+%C2%B7+React+%C2%B7+Flutter;Sempre+a+criar+algo+novo;%C3%80+procura+de+est%C3%A1gio+curricular+em+2027" alt="Typing SVG">
   </a>
 </p>
 
 <p align="center">
   <a href="https://danianesouza.github.io"><img src="https://img.shields.io/badge/Portfolio-1a27a8?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio"></a>
-  <a href="https://danianesouza.github.io/hangar"><img src="https://img.shields.io/badge/Hangar-0d1117?style=for-the-badge&logo=github&logoColor=white" alt="Hangar"></a>
   <a href="https://www.linkedin.com/in/daniane-souza-951142231/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
   <img src="https://komarev.com/ghpvc/?username=DanianeSouza&color=1a27a8&style=for-the-badge&label=VISITAS" alt="Visitas">
 </p>
@@ -21,35 +20,32 @@
 </p>
 
 <!-- ===================== BANNER EM PIXEL ART =====================
-  Cria no PixelLab um GIF teu (ex.: "pixel art girl coding at a desk inside an aircraft hangar,
-  airplane in the background, cozy lights, looping animation"), guarda-o em assets/banner.gif
+  Cria no PixelLab um GIF teu (ex.: "pixel art girl coding at a cozy desk at night, plants and monitors,
+  soft lights, looping animation"), guarda-o em assets/banner.gif
   neste repositório e apaga as marcas de comentário à volta da linha abaixo.
-<p align="center"><img src="assets/banner.gif" alt="Daniane a programar no hangar" width="100%"></p>
+<p align="center"><img src="assets/banner.gif" alt="Daniane a programar" width="100%"></p>
 -->
 
 ## Sobre mim
 
 Sou proativa, gosto de desafios e trabalho bem em equipa. Gosto de criar coisas novas e procuro sempre levar
-criatividade e imaginação para o código. Durante o dia monto componentes de avião na **Airbus Atlantic Portugal**;
-à noite estudo **Desenvolvimento de Software no ISTEC Porto**. Mais do que acertar à primeira, quero aprender com
-os meus erros, ver novas perspetivas e crescer nesta nova fase da minha vida profissional.
+criatividade e imaginação para o código. Estudo **Desenvolvimento de Software no ISTEC Porto** e aqui guardo os
+meus projetos. Mais do que acertar à primeira, quero aprender com os meus erros, ver novas perspetivas e evoluir.
 
 <details>
 <summary><b>About me (English)</b></summary>
 <br>
 
 I'm proactive, I enjoy challenges and I work well in a team. I love creating new things and always try to bring
-creativity and imagination into my code. By day I build aircraft components at **Airbus Atlantic Portugal**; by night
-I study **Software Development at ISTEC Porto**. More than getting it right the first time, I want to learn from my
-mistakes, see new perspectives and grow in this new stage of my career.
+creativity and imagination into my code. I study **Software Development at ISTEC Porto** and this is where I keep
+my projects. More than getting it right the first time, I want to learn from my mistakes, see new perspectives and grow.
 </details>
 
 ```yaml
 base:          Porto, Portugal 
 a_estudar:     CTeSP Desenvolvimento de Software @ ISTEC Porto (2025 – 2027)
-a_trabalhar:   Operadora de Produção @ Airbus Atlantic Portugal
 a_procurar:    Estágio curricular de 6 meses (2027) · Developer Júnior
-línguas:       Português (nativo) · Espanhol (B2) · Inglês (A2) · Francês (leitura técnica)
+línguas:       Português · Espanhol · Inglês
 ```
 
 ## Ferramentas
@@ -88,14 +84,6 @@ línguas:       Português (nativo) · Espanhol (B2) · Inglês (A2) · Francês
 | GameCat | Catálogo de jogos com avaliações | Laravel · MySQL · React | Individual |
 | [Novelo](https://github.com/DanianeSouza/Projeto_Novelo) · [Cartucho](https://github.com/DanianeSouza/Projeto_Cartucho) | Jogos com defeitos propositados para QA | HTML · CSS · JS | Individual |
 | RPG de ação 2D | Pixel art, combate em tempo real e modo automático | em curso | Pessoal |
-
-## Registo de qualidade
-
-- [x] Formação em produção aeronáutica — CENFIM Trofa (2024)
-- [x] Operadora de qualidade — Sonae (2023)
-- [x] Operadora de produção — Airbus Atlantic Portugal (2024 – hoje)
-- [x] Primeiros projetos em Laravel, Flutter e React
-- [ ] Estágio curricular — **2027, talvez na tua empresa?**
 
 ## Estatísticas
 
