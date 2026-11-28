@@ -30,8 +30,8 @@ const W = 960, H = 320;           // tamanho da cena (igual ao fundo)
 const CHAO = 282;                 // linha onde a menina "assenta"
 const PLANTAS_Y = 284;            // base da fila de plantas (na relva, por baixo do caminho)
 const MARGEM = 34;
-const VEL = 62;                   // velocidade a flutuar (px/s)
-const PARAGEM = 3.2;              // tempo de cada paragem (s)
+const VEL = 40;                   // velocidade a flutuar (px/s)
+const PARAGEM = 6;                // tempo de cada paragem (s)
 
 const ACOES = ['dormir', 'comer', 'regar', 'gato', 'cao'];
 
@@ -94,7 +94,7 @@ function gerarSVG(semanas, cena) {
 
   // linha do tempo: flutua da esquerda para a direita parando em cada atividade,
   // descansa na ponta, vira-se e volta a flutuar devagar até ao início (sem saltos).
-  const xIni = 46, xFim = W - 46, DESCANSO = 1.6;
+  const xIni = 46, xFim = W - 46, DESCANSO = 2.4;
   const eventos = []; // {t, x, pose}
   let t = 0, x = xIni;
   eventos.push({ t, x, pose: 'flutuar' });
@@ -166,7 +166,7 @@ function gerarSVG(semanas, cena) {
   const ESCALA = 0.8;         // os frames têm 128 px; mostram-se a ~102 px
   // os desenhos do PixelLab vêm com tamanhos diferentes; este fator iguala o tamanho da menina em todas as poses
   const FATOR = { flutuar: 1.12, dormir: 1.0, comer: 0.97, regar: 0.97, gato: 0.84, cao: 0.8 };
-  const FRAME = { flutuar: 0.13, dormir: 0.28, comer: 0.17, regar: 0.15, gato: 0.14, cao: 0.14 };
+  const FRAME = { flutuar: 0.17, dormir: 0.38, comer: 0.24, regar: 0.21, gato: 0.22, cao: 0.22 };
   const sprite = pose => {
     const pasta = join(ASSETS, 'anim', pose);
     const baixo = pose === 'flutuar' ? CHAO - 8 : CHAO;

@@ -85,7 +85,7 @@ NOME_LINGUA = {'pt': 'PT', 'en': 'EN', 'es': 'ES', 'fr': 'FR'}
 
 T = {
  'pt': dict(
-    factos='A estudar Desenvolvimento de Software (CTeSP) no ISTEC Porto, de 2025 a 2027. À procura de um estágio curricular de 6 meses em 2027. Falo português, espanhol e inglês.',
+    factos='A estudar Desenvolvimento de Software (CTeSP) no ISTEC Porto, de 2025 a 2027. Português nativo, espanhol C1 e inglês A2.',
     outros='Outros projetos',
     modos=dict(claro='Claro', escuro='Escuro', daltonico='Daltónico'),
     sub='Junior Software Developer · Porto, Portugal',
@@ -96,9 +96,7 @@ T = {
     papeis=dict(ind='Individual', tl='Team leader · {n}', acad='Académico'),
     digitar=['Junior Software Developer', 'PHP · Laravel · C# · TypeScript · React · Flutter',
              'Sempre a criar algo novo', 'À procura de estágio curricular em 2027'],
-    sobre=('Sou proativa, gosto de desafios e trabalho bem em equipa. Gosto de criar coisas novas e procuro sempre levar '
-           'criatividade e imaginação para o código. Estudo **Desenvolvimento de Software no ISTEC Porto** e aqui guardo os '
-           'meus projetos. Mais do que acertar à primeira, quero aprender com os meus erros, ver novas perspetivas e evoluir.'),
+    sobre='Sou proativa e gosto de desafios. Estudo **Desenvolvimento de Software no ISTEC Porto** e é aqui que guardo os meus projetos, das aplicações em Laravel e C# aos jogos em JavaScript. Trabalho bem em equipa e já fui team leader em três projetos de grupo. Gosto de criar coisas novas e de pôr imaginação no código, e não tenho medo de errar: prefiro testar, perceber o que falhou e melhorar, porque é assim que evoluo.',
     yaml=[('base', 'Porto, Portugal'), ('a_estudar', 'CTeSP Desenvolvimento de Software @ ISTEC Porto (2025 – 2027)'),
           ('a_procurar', 'Estágio curricular de 6 meses (2027) · Developer Júnior'),
           ('línguas', 'Português · Espanhol · Inglês')],
@@ -108,20 +106,21 @@ T = {
          'e, mais à frente, arena e cidade multijogador num servidor próprio. Faço o design do jogo, os sistemas e o código, '
          'e a arte é feita em pixel art. O código é privado porque vai ser um jogo a sério, mas posso mostrá-lo em entrevista.'),
     proj={
-     'gamecat': 'Catálogo de jogos com reviews, API REST, 2FA e RGPD, coberto por 312 testes automáticos.',
-     'encomendas': 'API REST com autenticação JWT e uma pipeline de segurança DevSecOps no GitHub Actions.',
-     'veterinaria': 'Gestão de donos, animais, consultas e estatísticas numa arquitetura de 3 camadas.',
-     'biblioteca': 'App para uma biblioteca municipal: coleção, leitores e empréstimos. Em desenvolvimento.',
-     'yuta': 'Puzzle por turnos com 100 fases geradas e validadas por BFS. Joga-se no browser.',
-     'dcats': 'App móvel para descobrir jogos, com a API RAWG, Firebase Auth e Firestore.',
-     'novelo': 'Bichinho virtual: um gatinho para alimentar, dar banho, mimar e vestir, com mini-jogos.',
-     'cartucho': 'Quatro jogos de arcada num só site: a solo, competitivo e cooperativo no mesmo teclado.'},
+     'gamecat': 'Laravel 13 e React numa arquitetura em camadas (Controller, Service, Query). 2FA, passkeys, login Google, CSP e RGPD. 312 testes PHPUnit e Playwright, WCAG 2.1 AA e CI no GitHub Actions.',
+     'encomendas': 'API REST em Node.js e Express com autenticação JWT. Pipeline DevSecOps com 6 políticas verificadas por gitleaks, semgrep, npm audit e testes, com CODEOWNERS e pull requests obrigatórios.',
+     'veterinaria': '.NET 10 e Windows Forms numa arquitetura de 3 camadas (interface, lógica e dados) sobre SQL Server. CRUD de donos, animais com fotografia e consultas, validação de NIF e estatísticas.',
+     'biblioteca': 'App Flutter com BLoC/Cubit e Clean Architecture, backend Supabase (PostgreSQL, RLS e Storage). Coleção, leitores e empréstimos, com requisitos em SRS e diagramas UML. Em desenvolvimento.',
+     'yuta': 'JavaScript puro, sem dependências: Canvas 2D e Web Audio API. 100 fases geradas proceduralmente e validadas por BFS, chefes, loja, missões e perfis guardados no browser.',
+     'dcats': 'App Flutter em Clean Architecture para descobrir jogos: consome a API RAWG e usa Firebase Auth e Cloud Firestore para as contas e os dados de cada utilizador.',
+     'novelo': 'Bichinho virtual em JavaScript: fome, higiene, energia e diversão a variar com o tempo, mini-jogos que dão moedas e loja de roupas. Feito para Testes e Qualidade de Software.',
+     'cartucho': 'Quatro jogos de arcada em Canvas e JavaScript: Nebula Strike, Tank Duel, Guardiões e Demolição, a solo, em competição ou em cooperação no mesmo teclado.',
+    },
     nomes={'encomendas': 'API de Encomendas', 'veterinaria': 'Clínica Veterinária', 'biblioteca': 'Gestão de Biblioteca'},
     alt_mundo='Uma menina de pijama passeia pelo jardim das minhas contribuições no GitHub',
     alt_stats=('Estatísticas do GitHub', 'Linguagens mais usadas', 'Sequência de contribuições'),
     visitas='VISITAS'),
  'en': dict(
-    factos='Studying Software Development (CTeSP) at ISTEC Porto, 2025 to 2027. Looking for a 6-month curricular internship in 2027. I speak Portuguese, Spanish and English.',
+    factos='Studying Software Development (CTeSP) at ISTEC Porto, 2025 to 2027. Portuguese (native), Spanish (C1) and English (A2).',
     outros='More projects',
     modos=dict(claro='Light', escuro='Dark', daltonico='Colorblind'),
     sub='Junior Software Developer · Porto, Portugal',
@@ -132,9 +131,7 @@ T = {
     papeis=dict(ind='Solo', tl='Team leader · {n}', acad='Academic'),
     digitar=['Junior Software Developer', 'PHP · Laravel · C# · TypeScript · React · Flutter',
              'Always building something new', 'Looking for a curricular internship in 2027'],
-    sobre=("I'm proactive, I enjoy challenges and I work well in a team. I love creating new things and always try to bring "
-           "creativity and imagination into my code. I study **Software Development at ISTEC Porto** and this is where I keep "
-           "my projects. More than getting it right the first time, I want to learn from my mistakes, see new perspectives and grow."),
+    sobre="I'm proactive and I enjoy a challenge. I study **Software Development at ISTEC Porto**, and this is where I keep my projects, from Laravel and C# applications to JavaScript games. I work well in a team and I've been team leader on three group projects. I love creating new things and bringing imagination into my code, and I'm not afraid of getting things wrong: I'd rather test, understand what failed and improve, because that's how I grow.",
     yaml=[('based_in', 'Porto, Portugal'), ('studying', 'Software Development (CTeSP) @ ISTEC Porto (2025 – 2027)'),
           ('looking_for', '6-month curricular internship (2027) · Junior Developer'),
           ('languages', 'Portuguese · Spanish · English')],
@@ -144,20 +141,21 @@ T = {
          "town on my own server. I do the game design, the systems and the code, and the art is pixel art. The code is private "
          "because it's going to be a real game, but I'm happy to show it in an interview."),
     proj={
-     'gamecat': 'Game catalogue with reviews, a REST API, 2FA and GDPR, covered by 312 automated tests.',
-     'encomendas': 'REST API with JWT authentication and a DevSecOps security pipeline on GitHub Actions.',
-     'veterinaria': 'Manages owners, animals, appointments and statistics in a 3-layer architecture.',
-     'biblioteca': 'App for a municipal library: collection, readers and loans. Work in progress.',
-     'yuta': 'Turn-based puzzle with 100 levels generated and validated with BFS. Plays in the browser.',
-     'dcats': 'Mobile app to discover games, using the RAWG API, Firebase Auth and Firestore.',
-     'novelo': 'Virtual pet: a kitten to feed, bathe, cuddle and dress up, with mini-games.',
-     'cartucho': 'Four arcade games on one site: solo, versus and co-op on the same keyboard.'},
+     'gamecat': 'Laravel 13 and React in a layered architecture (Controller, Service, Query). 2FA, passkeys, Google login, CSP and GDPR. 312 PHPUnit and Playwright tests, WCAG 2.1 AA and CI on GitHub Actions.',
+     'encomendas': 'REST API in Node.js and Express with JWT authentication. DevSecOps pipeline with 6 policies checked by gitleaks, semgrep, npm audit and tests, plus CODEOWNERS and required pull requests.',
+     'veterinaria': '.NET 10 and Windows Forms in a 3-layer architecture (UI, logic and data) on SQL Server. CRUD for owners, animals with photos and appointments, tax ID validation and statistics.',
+     'biblioteca': 'Flutter app with BLoC/Cubit and Clean Architecture, Supabase backend (PostgreSQL, RLS and Storage). Collection, readers and loans, with SRS requirements and UML diagrams. In progress.',
+     'yuta': 'Vanilla JavaScript, zero dependencies: Canvas 2D and the Web Audio API. 100 procedurally generated levels validated with BFS, bosses, a shop, missions and profiles saved in the browser.',
+     'dcats': 'Flutter app in Clean Architecture for discovering games: it consumes the RAWG API and uses Firebase Auth and Cloud Firestore for accounts and each user’s data.',
+     'novelo': 'Virtual pet in JavaScript: hunger, hygiene, energy and fun change over time, mini-games earn coins and there is a clothes shop. Built for a Software Testing and Quality course.',
+     'cartucho': 'Four arcade games in Canvas and JavaScript: Nebula Strike, Tank Duel, Guardians and Demolition, solo, versus or co-op on the same keyboard.',
+    },
     nomes={'encomendas': 'Orders API', 'veterinaria': 'Vet Clinic', 'biblioteca': 'Library Manager'},
     alt_mundo='A girl in pyjamas floats through the garden made from my GitHub contributions',
     alt_stats=('GitHub stats', 'Most used languages', 'Contribution streak'),
     visitas='VISITS'),
  'es': dict(
-    factos='Estudio Desarrollo de Software (CTeSP) en el ISTEC Porto, de 2025 a 2027. Busco prácticas curriculares de 6 meses en 2027. Hablo portugués, español e inglés.',
+    factos='Estudio Desarrollo de Software (CTeSP) en el ISTEC Porto, de 2025 a 2027. Portugués nativo, español C1 e inglés A2.',
     outros='Otros proyectos',
     modos=dict(claro='Claro', escuro='Oscuro', daltonico='Daltónico'),
     sub='Junior Software Developer · Oporto, Portugal',
@@ -168,9 +166,7 @@ T = {
     papeis=dict(ind='Individual', tl='Team leader · {n}', acad='Académico'),
     digitar=['Junior Software Developer', 'PHP · Laravel · C# · TypeScript · React · Flutter',
              'Siempre creando algo nuevo', 'Buscando prácticas curriculares en 2027'],
-    sobre=('Soy proactiva, me gustan los retos y trabajo bien en equipo. Me encanta crear cosas nuevas y siempre intento '
-           'llevar creatividad e imaginación al código. Estudio **Desarrollo de Software en el ISTEC Porto** y aquí guardo '
-           'mis proyectos. Más que acertar a la primera, quiero aprender de mis errores, ver nuevas perspectivas y evolucionar.'),
+    sobre='Soy proactiva y me gustan los retos. Estudio **Desarrollo de Software en el ISTEC Porto** y aquí guardo mis proyectos, desde aplicaciones en Laravel y C# hasta juegos en JavaScript. Trabajo bien en equipo y he sido team leader en tres proyectos de grupo. Me encanta crear cosas nuevas y poner imaginación en el código, y no tengo miedo a equivocarme: prefiero probar, entender qué falló y mejorar, porque así es como evoluciono.',
     yaml=[('ubicación', 'Oporto, Portugal'), ('estudiando', 'Desarrollo de Software (CTeSP) @ ISTEC Porto (2025 – 2027)'),
           ('buscando', 'Prácticas curriculares de 6 meses (2027) · Developer Junior'),
           ('idiomas', 'Portugués · Español · Inglés')],
@@ -180,20 +176,21 @@ T = {
          'adelante, arena y ciudad multijugador en un servidor propio. Hago el diseño del juego, los sistemas y el código, '
          'y el arte es pixel art. El código es privado porque será un juego de verdad, pero puedo enseñarlo en una entrevista.'),
     proj={
-     'gamecat': 'Catálogo de juegos con reseñas, API REST, 2FA y RGPD, cubierto por 312 tests automáticos.',
-     'encomendas': 'API REST con autenticación JWT y un pipeline de seguridad DevSecOps en GitHub Actions.',
-     'veterinaria': 'Gestión de dueños, animales, consultas y estadísticas con una arquitectura de 3 capas.',
-     'biblioteca': 'App para una biblioteca municipal: colección, lectores y préstamos. En desarrollo.',
-     'yuta': 'Puzzle por turnos con 100 niveles generados y validados con BFS. Se juega en el navegador.',
-     'dcats': 'App móvil para descubrir juegos, con la API RAWG, Firebase Auth y Firestore.',
-     'novelo': 'Mascota virtual: un gatito para alimentar, bañar, mimar y vestir, con minijuegos.',
-     'cartucho': 'Cuatro juegos arcade en un solo sitio: solo, competitivo y cooperativo en el mismo teclado.'},
+     'gamecat': 'Laravel 13 y React en una arquitectura por capas (Controller, Service, Query). 2FA, passkeys, login con Google, CSP y RGPD. 312 tests PHPUnit y Playwright, WCAG 2.1 AA y CI en GitHub Actions.',
+     'encomendas': 'API REST en Node.js y Express con autenticación JWT. Pipeline DevSecOps con 6 políticas verificadas por gitleaks, semgrep, npm audit y tests, con CODEOWNERS y pull requests obligatorios.',
+     'veterinaria': '.NET 10 y Windows Forms en una arquitectura de 3 capas (interfaz, lógica y datos) sobre SQL Server. CRUD de dueños, animales con foto y consultas, validación de NIF y estadísticas.',
+     'biblioteca': 'App Flutter con BLoC/Cubit y Clean Architecture, backend Supabase (PostgreSQL, RLS y Storage). Colección, lectores y préstamos, con requisitos en SRS y diagramas UML. En desarrollo.',
+     'yuta': 'JavaScript puro, sin dependencias: Canvas 2D y Web Audio API. 100 niveles generados proceduralmente y validados con BFS, jefes, tienda, misiones y perfiles guardados en el navegador.',
+     'dcats': 'App Flutter con Clean Architecture para descubrir juegos: consume la API RAWG y usa Firebase Auth y Cloud Firestore para las cuentas y los datos de cada usuario.',
+     'novelo': 'Mascota virtual en JavaScript: hambre, higiene, energía y diversión cambian con el tiempo, minijuegos que dan monedas y tienda de ropa. Hecho para Pruebas y Calidad de Software.',
+     'cartucho': 'Cuatro juegos arcade en Canvas y JavaScript: Nebula Strike, Tank Duel, Guardianes y Demolición, en solitario, competitivo o cooperativo en el mismo teclado.',
+    },
     nomes={'encomendas': 'API de Pedidos', 'veterinaria': 'Clínica Veterinaria', 'biblioteca': 'Gestión de Biblioteca'},
     alt_mundo='Una niña en pijama pasea por el jardín de mis contribuciones en GitHub',
     alt_stats=('Estadísticas de GitHub', 'Lenguajes más usados', 'Racha de contribuciones'),
     visitas='VISITAS'),
  'fr': dict(
-    factos='J’étudie le Développement Logiciel (CTeSP) à l’ISTEC Porto, de 2025 à 2027. Je cherche un stage de 6 mois en 2027. Je parle portugais, espagnol et anglais, et je lis le français technique.',
+    factos='J’étudie le Développement Logiciel (CTeSP) à l’ISTEC Porto, de 2025 à 2027. Portugais (langue maternelle), espagnol (C1) et anglais (A2).',
     outros='Autres projets',
     modos=dict(claro='Clair', escuro='Sombre', daltonico='Daltonien'),
     sub='Junior Software Developer · Porto, Portugal',
@@ -204,10 +201,7 @@ T = {
     papeis=dict(ind='Individuel', tl='Cheffe d’équipe · {n}', acad='Académique'),
     digitar=['Junior Software Developer', 'PHP · Laravel · C# · TypeScript · React · Flutter',
              'Toujours en train de créer', 'À la recherche d’un stage en 2027'],
-    sobre=("Je suis proactive, j'aime les défis et je travaille bien en équipe. J'adore créer de nouvelles choses et j'essaie "
-           "toujours d'apporter de la créativité et de l'imagination à mon code. J'étudie le **Développement Logiciel à l'ISTEC "
-           "Porto** et c'est ici que je garde mes projets. Plus que de réussir du premier coup, je veux apprendre de mes erreurs, "
-           "découvrir de nouvelles perspectives et progresser."),
+    sobre="Je suis proactive et j'aime les défis. J'étudie le **Développement Logiciel à l'ISTEC Porto** et c'est ici que je garde mes projets, des applications Laravel et C# aux jeux en JavaScript. Je travaille bien en équipe et j'ai été cheffe d'équipe sur trois projets de groupe. J'adore créer de nouvelles choses et mettre de l'imagination dans mon code, et je n'ai pas peur de me tromper : je préfère tester, comprendre ce qui a échoué et m'améliorer, car c'est comme ça que je progresse.",
     yaml=[('ville', 'Porto, Portugal'), ('études', 'Développement Logiciel (CTeSP) @ ISTEC Porto (2025 – 2027)'),
           ('recherche', 'Stage de 6 mois (2027) · Développeuse Junior'),
           ('langues', 'Portugais · Espagnol · Anglais · Français technique')],
@@ -217,14 +211,15 @@ T = {
          "tard, une arène et une ville multijoueur sur mon propre serveur. Je fais le game design, les systèmes et le code, "
          "et les graphismes sont en pixel art. Le code est privé car ce sera un vrai jeu, mais je peux le montrer en entretien."),
     proj={
-     'gamecat': 'Catalogue de jeux avec avis, API REST, 2FA et RGPD, couvert par 312 tests automatisés.',
-     'encomendas': 'API REST avec authentification JWT et un pipeline de sécurité DevSecOps sur GitHub Actions.',
-     'veterinaria': 'Gestion des propriétaires, animaux, consultations et statistiques, en 3 couches.',
-     'biblioteca': 'App pour une bibliothèque municipale : collection, lecteurs et prêts. En cours.',
-     'yuta': 'Puzzle au tour par tour avec 100 niveaux générés et validés par BFS. Se joue dans le navigateur.',
-     'dcats': 'App mobile pour découvrir des jeux, avec l’API RAWG, Firebase Auth et Firestore.',
-     'novelo': 'Animal virtuel : un chaton à nourrir, laver, câliner et habiller, avec des mini-jeux.',
-     'cartucho': 'Quatre jeux d’arcade sur un seul site : solo, en duel et en coopération sur le même clavier.'},
+     'gamecat': 'Laravel 13 et React dans une architecture en couches (Controller, Service, Query). 2FA, passkeys, connexion Google, CSP et RGPD. 312 tests PHPUnit et Playwright, WCAG 2.1 AA et CI sur GitHub Actions.',
+     'encomendas': 'API REST en Node.js et Express avec authentification JWT. Pipeline DevSecOps avec 6 politiques vérifiées par gitleaks, semgrep, npm audit et des tests, avec CODEOWNERS et pull requests obligatoires.',
+     'veterinaria': '.NET 10 et Windows Forms dans une architecture 3 couches (interface, logique et données) sur SQL Server. CRUD des propriétaires, animaux avec photo et consultations, statistiques.',
+     'biblioteca': 'App Flutter avec BLoC/Cubit et Clean Architecture, backend Supabase (PostgreSQL, RLS et Storage). Collection, lecteurs et prêts, avec exigences SRS et diagrammes UML. En cours.',
+     'yuta': 'JavaScript pur, sans dépendances : Canvas 2D et Web Audio API. 100 niveaux générés de façon procédurale et validés par BFS, boss, boutique, missions et profils sauvegardés.',
+     'dcats': 'App Flutter en Clean Architecture pour découvrir des jeux : elle consomme l’API RAWG et utilise Firebase Auth et Cloud Firestore pour les comptes et les données de chaque utilisateur.',
+     'novelo': 'Animal virtuel en JavaScript : faim, hygiène, énergie et amusement évoluent avec le temps, mini-jeux qui rapportent des pièces et boutique de vêtements. Pour un cours de tests logiciels.',
+     'cartucho': 'Quatre jeux d’arcade en Canvas et JavaScript : Nebula Strike, Tank Duel, Gardiens et Démolition, en solo, en duel ou en coopération sur le même clavier.',
+    },
     nomes={'encomendas': 'API de Commandes', 'veterinaria': 'Clinique Vétérinaire', 'biblioteca': 'Gestion de Bibliothèque'},
     alt_mundo='Une fille en pyjama se promène dans le jardin de mes contributions GitHub',
     alt_stats=('Statistiques GitHub', 'Langages les plus utilisés', 'Série de contributions'),
@@ -370,16 +365,16 @@ def ferramentas(l, m):
 
 def cartao(l, m, chave, nome, pp, cor, stack):
     p = P[m]
-    W, H = 470, 196
+    W, H = 470, 252
     borda, chip = p['bordas'][cor_i(cor)], p['chips'][cor_i(cor)]
     nome, pap, desc = nome_proj(l, chave, nome), papel(l, pp), T[l]['proj'][chave]
     wp = largura(pap, 15) + 22
     tt = 24
     while 44 + largura(nome, tt, 700) + 12 > W - 24 - wp and tt > 16:
         tt -= 1
-    linhas = quebrar(desc, 17, W - 48)
-    assert len(linhas) <= 2, f'{l}/{chave}: descrição longa demais'
-    texto = ''.join(f'<text x="24" y="{92 + i*24}" font-size="17" fill="{p["tinta"]}">{esc(t)}</text>' for i, t in enumerate(linhas))
+    linhas = quebrar(desc, 16, W - 48)
+    assert len(linhas) <= 4, f'{l}/{chave}: descrição longa demais ({len(linhas)} linhas)'
+    texto = ''.join(f'<text x="24" y="{90 + i*23}" font-size="16" fill="{p["tinta"]}">{esc(t)}</text>' for i, t in enumerate(linhas))
     chips, x = '', 24
     for s in stack:
         w = largura(s, 14) + 18
@@ -592,7 +587,7 @@ def corpo(l, desc_ferr, cartoes, com):
     stats = lambda p: (f'https://github-readme-stats.vercel.app/api?username=DanianeSouza&show_icons=true&hide_border=true&border_radius=16'
                        f'&bg_color={st(p)["bg"]}&title_color={st(p)["title"]}&text_color={st(p)["text"]}&icon_color={st(p)["icon"]}'
                        f'&ring_color={st(p)["ring"]}&locale={loc_stats}')
-    langs = lambda p: (f'https://github-readme-stats.vercel.app/api/top-langs/?username=DanianeSouza&layout=compact&hide_border=true'
+    langs = lambda p: (f'https://github-readme-stats.vercel.app/api/top-langs/?username=DanianeSouza&layout=compact&langs_count=10&hide=c%2B%2B,cmake,swift,objective-c&hide_border=true'
                        f'&border_radius=16&bg_color={st(p)["bg"]}&title_color={st(p)["title"]}&text_color={st(p)["text"]}&locale={loc_stats}')
     streak = lambda p: (f'https://streak-stats.demolab.com?user=DanianeSouza&hide_border=true&border_radius=16&background={st(p)["bg"].upper()}'
                         f'&ring={st(p)["ring"]}&fire={st(p)["fire"]}&currStreakLabel={st(p)["fire"]}&sideLabels={st(p)["icon"].upper()}'
