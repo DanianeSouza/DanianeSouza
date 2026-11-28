@@ -127,32 +127,65 @@ function gerarSVG(semanas, cena) {
     return `@keyframes v-${pose}{0%{opacity:${pose === 'flutuar' ? 1 : 0}}${k.join('')}}`;
   };
 
+  // Registo de frames: cada imagem entra uma vez em <defs> e é reutilizada com <use>.
+  const defs = [];
+  const registo = {};
+  const framesUsados = new Set();
+  const regFrames = nome => {
+    if (registo[nome]) return registo[nome];
+    const pasta = join(ASSETS, 'anim', nome);
+    const ficheiros = readdirSync(pasta).filter(f => f.endsWith('.png')).sort().slice(1); // o 0 é a imagem original
+    const ids = ficheiros.map((f, i) => {
+      const id = `${nome}-${i}`;
+      defs.push(`<image id="${id}" href="${img(join('anim', nome, f.replace('.png', '')))}"/>`);
+      return id;
+    });
+    const t = tamanhos[join('anim', nome, ficheiros[0].replace('.png', ''))];
+    return (registo[nome] = { ids, w: t.w, h: t.h });
+  };
+  // Grupo animado: frames do PixelLab a trocar (com ida-e-volta opcional) centrados em x, com a base em y.
+  const animado = (nome, x, baseY, esc, dt, { vaivem = false, classe = '', estilo = '' } = {}) => {
+    const { ids, w, h } = regFrames(nome);
+    const seq = vaivem ? [...ids, ...ids.slice(1, -1).reverse()] : ids;
+    const n = seq.length; framesUsados.add(n);
+    const fw = w * esc, fh = h * esc;
+    const usos = seq.map((id, i) => `<use href="#${id}" class="f" style="animation:fr${n} ${(n * dt).toFixed(2)}s step-end ${(i * dt).toFixed(2)}s infinite" transform="translate(${(x - fw / 2).toFixed(1)},${(baseY - fh).toFixed(1)}) scale(${esc})"/>`).join('');
+    return `<g class="${classe}" style="${estilo}">${usos}</g>`;
+  };
+
   // Cada pose: animação do PixelLab (assets/mundo/anim/<pose>/*.png) se existir,
   // senão a imagem parada (assets/mundo/<pose>.png).
   const ESCALA = 0.8;         // os frames têm 128 px; mostram-se a ~102 px
-  const FRAME = { flutuar: 0.13, dormir: 0.28, comer: 0.17, regar: 0.15, gato: 0.17, cao: 0.17 };
+  const FRAME = { flutuar: 0.13, dormir: 0.28, comer: 0.17, regar: 0.15, gato: 0.14, cao: 0.14 };
   const sprite = pose => {
     const pasta = join(ASSETS, 'anim', pose);
     const baixo = pose === 'flutuar' ? CHAO - 8 : CHAO;
     const classe = pose === 'flutuar' ? 'boia' : '';
     if (existsSync(pasta)) {
-      const ficheiros = readdirSync(pasta).filter(f => f.endsWith('.png')).sort().slice(1); // o 0 é a imagem original
-      const n = ficheiros.length, dt = FRAME[pose] || 0.15, tam = 128 * ESCALA;
-      const frames = ficheiros.map((f, i) => {
-        const href = img(join('anim', pose, f.replace('.png', '')));
-        return `<image class="f" style="animation:fr${n} ${(n * dt).toFixed(2)}s step-end ${(i * dt).toFixed(2)}s infinite" href="${href}" x="${(-tam / 2).toFixed(1)}" y="${(baixo - tam).toFixed(1)}" width="${tam.toFixed(1)}" height="${tam.toFixed(1)}"/>`;
-      }).join('');
-      framesUsados.add(n);
-      return `<g class="pose" style="animation-name:v-${pose}"><g class="${classe}">${frames}</g></g>`;
+      return `<g class="pose" style="animation-name:v-${pose}"><g class="${classe}">${animado(pose, 0, baixo + 2, ESCALA, FRAME[pose] || 0.15)}</g></g>`;
     }
     const href = img(pose);
     const { w, h } = tamanhos[pose];
     return `<g class="pose" style="animation-name:v-${pose}"><g class="${classe || (pose === 'dormir' ? 'respira' : '')}">
       <image href="${href}" x="${(-w / 2).toFixed(1)}" y="${baixo - h}" width="${w}" height="${h}"/></g></g>`;
   };
-  const framesUsados = new Set();
   const corpoPoses = poses.map(sprite).join('');
-  const kfFrames = [...framesUsados].map(n => `@keyframes fr${n}{0%{opacity:1}${(100 / n).toFixed(3)}%{opacity:0}100%{opacity:0}}`).join('');
+  let kfFrames = '';
+  const fazKfFrames = () => [...framesUsados].map(n => `@keyframes fr${n}{0%{opacity:1}${(100 / n).toFixed(3)}%{opacity:0}100%{opacity:0}}`).join('');
+
+  // Cenário vivo (frames do PixelLab): casinha com fumo, moinho, candeeiros, mocho,
+  // coelhinho, borboletas (dia) e o gatinho e o cãozinho a passear.
+  const tem = n => existsSync(join(ASSETS, 'anim', n));
+  let cenario = '', bichos = '';
+  if (tem('casinha')) cenario += animado('casinha', 120, 238, 0.85, 0.22);
+  if (tem('moinho')) cenario += animado('moinho', 850, 236, 0.85, 0.12);
+  if (tem('lanterna')) cenario += [300, 640].map(x => animado('lanterna', x, 252, 0.9, 0.16, { classe: noite ? 'brilhoLuz' : '' })).join('');
+  if (tem('mocho') && noite) cenario += animado('mocho', 700, 246, 0.8, 0.25);
+  if (tem('coelhinho')) bichos += animado('coelhinho', 0, 262, 0.75, 0.11, { classe: 'coelho' });
+  if (tem('borboleta') && !noite) bichos += [[180, 150, 0], [520, 120, -7], [760, 170, -3]].map(([x, y, d]) =>
+    `<g class="voa" style="animation-delay:${d}s"><g transform="translate(${x},${y})">${animado('borboleta', 0, 0, 0.7, 0.07)}</g></g>`).join('');
+  if (tem('gatinho')) bichos += `<g class="passeio" style="animation-duration:46s;animation-delay:-12s">${animado('gatinho', 0, 312, 0.75, 0.16, { vaivem: true })}</g>`;
+  if (tem('cao_solo')) bichos += `<g class="passeio" style="animation-duration:58s;animation-delay:-35s">${animado('cao_solo', 0, 314, 0.8, 0.16, { vaivem: true })}</g>`;
 
   // jardim: uma planta por semana
   const passo = (W - 2 * MARGEM) / semanas.length;
@@ -201,7 +234,14 @@ ${poses.map(kfPose).join('\n')}
 .boia{animation:boia 2.4s ease-in-out infinite}
 @keyframes boia{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 .f{opacity:0}
-${kfFrames}
+${fazKfFrames()}
+.coelho{animation:coelho 26s ease-in-out infinite}
+@keyframes coelho{0%,100%{transform:translateX(230px)}45%{transform:translateX(420px)}55%{transform:translateX(420px)}}
+.voa{animation:voa 14s ease-in-out infinite}
+@keyframes voa{0%,100%{transform:translate(0,0)}25%{transform:translate(60px,-25px)}50%{transform:translate(120px,10px)}75%{transform:translate(50px,30px)}}
+.passeio{animation-name:passeio;animation-timing-function:linear;animation-iteration-count:infinite}
+@keyframes passeio{from{transform:translateX(-60px)}to{transform:translateX(${W + 60}px)}}
+.brilhoLuz{filter:drop-shadow(0 0 6px #ffe9a8)}
 .respira{transform-box:fill-box;transform-origin:bottom center;animation:respira 3s ease-in-out infinite}
 @keyframes respira{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.025)}}
 .nuvem{animation-name:nuvem;animation-timing-function:linear;animation-iteration-count:infinite}
@@ -216,16 +256,18 @@ ${kfFrames}
 @keyframes abana{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 .luz{animation-name:pisca;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
 @keyframes pisca{0%,100%{opacity:.15}50%{opacity:.95}}
-@media (prefers-reduced-motion:reduce){.anda,.pose,.boia,.respira,.planta,.luz,.f,.nuvem,.brilha,.lua,.petala{animation:none}.pose{opacity:0}.pose:first-child{opacity:1}}
+@media (prefers-reduced-motion:reduce){.anda,.pose,.boia,.respira,.planta,.luz,.f,.nuvem,.brilha,.lua,.petala,.coelho,.voa,.passeio{animation:none}.pose{opacity:0}.pose:first-child{opacity:1}}
 </style>
-<defs><radialGradient id="brilho"><stop offset="0" stop-color="#fff4c4" stop-opacity=".55"/><stop offset="1" stop-color="#fff4c4" stop-opacity="0"/></radialGradient><clipPath id="cantos"><rect width="${W}" height="${H}" rx="14"/></clipPath></defs>
+<defs>${defs.join('')}<radialGradient id="brilho"><stop offset="0" stop-color="#fff4c4" stop-opacity=".55"/><stop offset="1" stop-color="#fff4c4" stop-opacity="0"/></radialGradient><clipPath id="cantos"><rect width="${W}" height="${H}" rx="14"/></clipPath></defs>
 <g clip-path="url(#cantos)">
 <image href="${fundo}" x="0" y="0" width="${W}" height="${H}"/>
 ${nuvens}
 ${extras}
 ${pirilampos}
+${cenario}
 ${plantas}
 <g class="anda">${corpoPoses}</g>
+${bichos}
 </g>
 </svg>`;
 }
