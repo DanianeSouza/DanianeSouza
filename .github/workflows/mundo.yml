@@ -1,8 +1,9 @@
-name: Mundo em pixel art
+name: Mundo de sonho
 
 on:
   schedule:
-    - cron: "0 3 * * *"    # todos os dias às 03:00 (UTC)
+    # 07:00 e 19:00 em Lisboa (corre a hora certa no inverno e no verão)
+    - cron: "5 6,7,18,19 * * *"
   workflow_dispatch:        # permite correr à mão em Actions > Run workflow
   push:
     branches: [main]
@@ -14,12 +15,16 @@ jobs:
   gerar:
     runs-on: ubuntu-24.04
     steps:
-      - name: Gerar o mundo a partir das contribuições
-        uses: Dasmat13/git-world-action@main
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
         with:
-          github_user_name: ${{ github.repository_owner }}
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          svg_out_path: dist/gitworld.svg
+          node-version: 22
+
+      - name: Gerar o mundo a partir das contribuições
+        run: node generator/mundo.mjs "${{ github.repository_owner }}" dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Publicar no ramo output
         uses: crazy-max/ghaction-github-pages@v4
