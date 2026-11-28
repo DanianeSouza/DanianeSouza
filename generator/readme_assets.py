@@ -645,7 +645,7 @@ def readme(corpos):
                         f'&ring={st(p)["ring"]}&fire={st(p)["fire"]}&currStreakLabel={st(p)["fire"]}&sideLabels={st(p)["icon"].upper()}'
                         f'&currStreakNum={st(p)["text"].upper()}&sideNums={st(p)["text"].upper()}&dates={st(p)["dates"]}&stroke={st(p)["stroke"]}&locale=pt')
     traducoes = '\n\n'.join(f'''<details>
-<summary><img src="assets/readme/botoes/ler-{x}.svg" alt="{LER_EM[x]}" height="36"></summary>
+<summary><picture><img src="assets/readme/botoes/ler-{x}.svg" alt="{LER_EM[x]}" height="36"></picture></summary>
 
 {corpos[x]}
 <hr>

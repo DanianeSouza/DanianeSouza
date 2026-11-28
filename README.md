@@ -10,7 +10,7 @@
 </p>
 
 <details>
-<summary><img src="assets/readme/botoes/ler-en.svg" alt="Read in English" height="36"></summary>
+<summary><picture><img src="assets/readme/botoes/ler-en.svg" alt="Read in English" height="36"></picture></summary>
 
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Pixelify+Sans&weight=500&size=24&duration=3500&pause=900&color=F7A8CF&center=true&vCenter=true&width=680&lines=Junior+Software+Developer;PHP+%C2%B7+Laravel+%C2%B7+C%23+%C2%B7+TypeScript+%C2%B7+React+%C2%B7+Flutter;Always+building+something+new;Looking+for+a+curricular+internship+in+2027"><img src="https://readme-typing-svg.demolab.com?font=Pixelify+Sans&weight=500&size=24&duration=3500&pause=900&color=E86FA3&center=true&vCenter=true&width=680&lines=Junior+Software+Developer;PHP+%C2%B7+Laravel+%C2%B7+C%23+%C2%B7+TypeScript+%C2%B7+React+%C2%B7+Flutter;Always+building+something+new;Looking+for+a+curricular+internship+in+2027" alt="Junior Software Developer. PHP · Laravel · C# · TypeScript · React · Flutter. Always building something new. Looking for a curricular internship in 2027."></picture>
@@ -65,7 +65,7 @@ I'm building my own **2D pixel art MMORPG** for PC and mobile: real-time action 
 </details>
 
 <details>
-<summary><img src="assets/readme/botoes/ler-es.svg" alt="Leer en español" height="36"></summary>
+<summary><picture><img src="assets/readme/botoes/ler-es.svg" alt="Leer en español" height="36"></picture></summary>
 
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Pixelify+Sans&weight=500&size=24&duration=3500&pause=900&color=F7A8CF&center=true&vCenter=true&width=680&lines=Junior+Software+Developer;PHP+%C2%B7+Laravel+%C2%B7+C%23+%C2%B7+TypeScript+%C2%B7+React+%C2%B7+Flutter;Siempre+creando+algo+nuevo;Buscando+pr%C3%A1cticas+curriculares+en+2027"><img src="https://readme-typing-svg.demolab.com?font=Pixelify+Sans&weight=500&size=24&duration=3500&pause=900&color=E86FA3&center=true&vCenter=true&width=680&lines=Junior+Software+Developer;PHP+%C2%B7+Laravel+%C2%B7+C%23+%C2%B7+TypeScript+%C2%B7+React+%C2%B7+Flutter;Siempre+creando+algo+nuevo;Buscando+pr%C3%A1cticas+curriculares+en+2027" alt="Junior Software Developer. PHP · Laravel · C# · TypeScript · React · Flutter. Siempre creando algo nuevo. Buscando prácticas curriculares en 2027."></picture>
@@ -120,7 +120,7 @@ Estoy creando mi propio **MMORPG 2D en pixel art**, para PC y móvil: combate de
 </details>
 
 <details>
-<summary><img src="assets/readme/botoes/ler-fr.svg" alt="Lire en français" height="36"></summary>
+<summary><picture><img src="assets/readme/botoes/ler-fr.svg" alt="Lire en français" height="36"></picture></summary>
 
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Pixelify+Sans&weight=500&size=24&duration=3500&pause=900&color=F7A8CF&center=true&vCenter=true&width=680&lines=Junior+Software+Developer;PHP+%C2%B7+Laravel+%C2%B7+C%23+%C2%B7+TypeScript+%C2%B7+React+%C2%B7+Flutter;Toujours+en+train+de+cr%C3%A9er;%C3%80+la+recherche+d%E2%80%99un+stage+en+2027"><img src="https://readme-typing-svg.demolab.com?font=Pixelify+Sans&weight=500&size=24&duration=3500&pause=900&color=E86FA3&center=true&vCenter=true&width=680&lines=Junior+Software+Developer;PHP+%C2%B7+Laravel+%C2%B7+C%23+%C2%B7+TypeScript+%C2%B7+React+%C2%B7+Flutter;Toujours+en+train+de+cr%C3%A9er;%C3%80+la+recherche+d%E2%80%99un+stage+en+2027" alt="Junior Software Developer. PHP · Laravel · C# · TypeScript · React · Flutter. Toujours en train de créer. À la recherche d’un stage en 2027."></picture>

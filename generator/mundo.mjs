@@ -9,7 +9,8 @@
 //   nível 2 → rega as flores         nível 3 → faz festas ao gatinho siamês
 //   nível 4 → faz festas ao cãozinho Groenendael
 //
-// Cenário de dia (07:00–19:00, hora de Lisboa) ou de noite, com pirilampos.
+// Cenário de dia (07:00–19:00, hora de Lisboa) ou de noite. O mapa (casinha, cerejeira, fonte,
+// candeeiros, moinho) ganha vida: pás a rodar, fumo, água, luzes, pétalas, nuvens e estrelas.
 //
 // Uso:
 //   GITHUB_TOKEN=... node generator/mundo.mjs <utilizador> [pasta-de-saida]
@@ -27,7 +28,7 @@ const ASSETS = join(AQUI, '..', 'assets', 'mundo');
 
 const W = 960, H = 320;           // tamanho da cena (igual ao fundo)
 const CHAO = 282;                 // linha onde a menina "assenta"
-const PLANTAS_Y = 256;            // base da fila de plantas (canteiro na relva, atrás da menina)
+const PLANTAS_Y = 284;            // base da fila de plantas (na relva, por baixo do caminho)
 const MARGEM = 34;
 const VEL = 62;                   // velocidade a flutuar (px/s)
 const PARAGEM = 3.2;              // tempo de cada paragem (s)
@@ -173,21 +174,51 @@ function gerarSVG(semanas, cena) {
   let kfFrames = '';
   const fazKfFrames = () => [...framesUsados].map(n => `@keyframes fr${n}{0%{opacity:1}${(100 / n).toFixed(3)}%{opacity:0}100%{opacity:0}}`).join('');
 
-  // Cenário vivo (frames do PixelLab): casinha com fumo, moinho, candeeiros, mocho,
-  // coelhinho, borboletas (dia) e o gatinho e o cãozinho a passear.
+  // ---------------------------------------------------------------- mapa vivo
+  // O fundo é o mapa desenhado (casinha, cerejeira, fonte, candeeiros, morangos, placa e moinho).
+  // Por cima animam-se as coisas do próprio mapa e os bichinhos do PixelLab.
   const tem = n => existsSync(join(ASSETS, 'anim', n));
-  let cenario = '', bichos = '';
-  if (tem('casinha')) cenario += animado('casinha', 120, 238, 0.85, 0.22);
-  if (tem('moinho')) cenario += animado('moinho', 850, 236, 0.85, 0.12);
-  if (tem('lanterna')) cenario += [300, 640].map(x => animado('lanterna', x, 252, 0.9, 0.16, { classe: noite ? 'brilhoLuz' : '' })).join('');
-  if (tem('mocho') && noite) cenario += animado('mocho', 700, 246, 0.8, 0.25);
-  if (tem('coelhinho')) bichos += animado('coelhinho', 0, 262, 0.75, 0.11, { classe: 'coelho' });
-  if (tem('borboleta') && !noite) bichos += [[180, 150, 0], [520, 120, -7], [760, 170, -3]].map(([x, y, d]) =>
-    `<g class="voa" style="animation-delay:${d}s"><g transform="translate(${x},${y})">${animado('borboleta', 0, 0, 0.7, 0.07)}</g></g>`).join('');
-  if (tem('gatinho')) bichos += `<g class="passeio" style="animation-duration:46s;animation-delay:-12s">${animado('gatinho', 0, 312, 0.75, 0.16, { vaivem: true })}</g>`;
-  if (tem('cao_solo')) bichos += `<g class="passeio" style="animation-duration:58s;animation-delay:-35s">${animado('cao_solo', 0, 314, 0.8, 0.16, { vaivem: true })}</g>`;
+  let s1 = 7;
+  const r = () => ((s1 = (s1 * 9301 + 49297) % 233280) / 233280);
+  let mapa = '', bichos = '';
 
-  // jardim: uma planta por semana
+  // pás do moinho a rodar (recortadas do próprio desenho)
+  const pas = img(`pas-${cena}`), tp = tamanhos[`pas-${cena}`].w;
+  mapa += `<g transform="translate(886.6 129.1)"><g class="roda"><image href="${pas}" x="${-tp / 2}" y="${-tp / 2}" width="${tp}" height="${tp}"/></g></g>`;
+
+  // fumo da chaminé da casinha
+  const corFumo = noite ? '#c9bde8' : '#ffffff';
+  mapa += [0, 1, 2, 3].map(i => `<g class="fumo" style="animation-delay:${(-i * 1.1).toFixed(1)}s"><rect x="${48 + (i % 2) * 3}" y="94" width="${5 + (i % 2)}" height="${5 + (i % 2)}" fill="${corFumo}"/></g>`).join('');
+
+  // fonte: gotas a cair dos dois lados e brilhos na água
+  mapa += [0, 1, 2].map(i => [
+    `<rect class="gota ge" style="animation-delay:${(-i * 0.4).toFixed(1)}s" x="375" y="202" width="2" height="3" fill="#e9fbff"/>`,
+    `<rect class="gota gd" style="animation-delay:${(-i * 0.4 - 0.2).toFixed(1)}s" x="424" y="202" width="2" height="3" fill="#e9fbff"/>`,
+    `<rect class="gota gt" style="animation-delay:${(-i * 0.5).toFixed(1)}s" x="399" y="190" width="2" height="2" fill="#e9fbff"/>`]).flat().join('');
+  mapa += [[360, 217], [372, 216], [386, 218], [414, 217], [430, 216], [442, 218], [392, 201], [410, 201]].map(([x, y], i) =>
+    `<rect class="luz" style="animation-delay:${(-i * 0.37).toFixed(2)}s;animation-duration:${(1.6 + (i % 3) * 0.5).toFixed(1)}s" x="${x}" y="${y}" width="2" height="2" fill="#ffffff"/>`).join('');
+
+  // candeeiros e janelas: luz a pulsar (forte de noite, suave de dia)
+  const luzes = [[289, 219, 16, 1], [622, 220, 16, 1], [290, 250, 26, 0.6], [623, 251, 26, 0.6]];
+  const janelas = noite ? [[113, 154, 7], [45, 196, 10], [112, 198, 5], [887, 167, 7], [914, 190, 7]] : [];
+  mapa += luzes.map(([x, y, rr, f], i) => `<circle class="pulsa" style="animation-delay:${(-i * 0.7).toFixed(1)}s;--max:${((noite ? 0.95 : 0.35) * f).toFixed(2)}" cx="${x}" cy="${y}" r="${rr}" fill="url(#luzCandeeiro)"/>`).join('');
+  mapa += janelas.map(([x, y, rr], i) => `<circle class="pulsa" style="animation-delay:${(-i * 1.3).toFixed(1)}s;animation-duration:3.4s;--max:.8" cx="${x}" cy="${y}" r="${rr}" fill="url(#luzCandeeiro)"/>`).join('');
+
+  // pétalas a cair da cerejeira
+  mapa += Array.from({ length: noite ? 6 : 10 }, (_, i) =>
+    `<g class="petala2" style="animation-delay:${(-r() * 9).toFixed(2)}s;animation-duration:${(6 + r() * 4).toFixed(1)}s"><rect x="${(152 + r() * 60).toFixed(0)}" y="${(148 + r() * 20).toFixed(0)}" width="3" height="2" fill="${['#ffc1d9', '#ffe0ee', '#f7a8cf'][i % 3]}"/></g>`).join('');
+
+  // bichinhos: borboletas nas flores (dia), mocho na placa (noite), coelhinho na relva,
+  // gatinho e cãozinho a passear pelo caminho
+  if (tem('borboleta') && !noite) bichos += [[100, 200, 0], [680, 188, -5], [840, 205, -9]].map(([x, y, d]) =>
+    `<g class="voa" style="animation-delay:${d}s"><g transform="translate(${x},${y})">${animado('borboleta', 0, 0, 0.6, 0.07)}</g></g>`).join('');
+  if (tem('mocho') && noite) bichos += animado('mocho', 786, 201, 0.7, 0.25);
+  if (tem('gatinho')) bichos += `<g class="passeio" style="animation-duration:46s;animation-delay:-12s">${animado('gatinho', 0, 262, 0.62, 0.16, { vaivem: true })}</g>`;
+  if (tem('cao_solo')) bichos += `<g class="passeio" style="animation-duration:58s;animation-delay:-35s">${animado('cao_solo', 0, 263, 0.66, 0.16, { vaivem: true })}</g>`;
+  let frente = '';
+  if (tem('coelhinho')) frente += animado('coelhinho', 0, 300, 0.7, 0.11, { classe: 'coelho' });
+
+  // jardim das contribuições: uma planta por semana, na relva por baixo do caminho
   const passo = (W - 2 * MARGEM) / semanas.length;
   const plantaHref = [0, 1, 2, 3, 4].map(n => img(`planta${n}`));
   const plantas = semanas.map((nivel, i) => {
@@ -196,33 +227,28 @@ function gerarSVG(semanas, cena) {
     return `<image class="planta" style="animation-delay:${(-i * 0.37).toFixed(2)}s" href="${plantaHref[nivel]}" x="${(cx - w / 2).toFixed(1)}" y="${PLANTAS_Y - h}" width="${w}" height="${h}"/>`;
   }).join('');
 
-  // pirilampos (só de noite)
+  // pirilampos (noite) na relva
   let s = 3;
   const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
-  const pirilampos = noite ? Array.from({ length: 22 }, () =>
-    `<circle cx="${(rnd() * W).toFixed(0)}" cy="${(150 + rnd() * 120).toFixed(0)}" r="${(1.2 + rnd() * 1.2).toFixed(1)}" fill="#fff6b0" class="luz" style="animation-delay:${(-rnd() * 4).toFixed(2)}s;animation-duration:${(3 + rnd() * 3).toFixed(1)}s"/>`).join('') : '';
+  const pirilampos = noite ? Array.from({ length: 20 }, () =>
+    `<circle cx="${(rnd() * W).toFixed(0)}" cy="${(185 + rnd() * 110).toFixed(0)}" r="${(1.1 + rnd() * 1.1).toFixed(1)}" fill="#fff6b0" class="luz" style="animation-delay:${(-rnd() * 4).toFixed(2)}s;animation-duration:${(3 + rnd() * 3).toFixed(1)}s"/>`).join('') : '';
 
   const fundo = img(`fundo-${cena}`);
 
-  // nuvens extra a passar devagar (recortadas do próprio fundo)
-  const nuvens = [[0, 30, 0.55, 150, 0], [2, 70, 0.9, 110, -60], [0, 8, 0.4, 190, -120], [2, 100, 0.7, 130, -30]]
-    .map(([n, y, esc, dur, atraso]) => {
-      const nome = `nuvem-${cena}-${n}`, href = img(nome), { w, h } = tamanhos[nome];
-      return `<image class="nuvem" style="animation-duration:${dur}s;animation-delay:${atraso}s" href="${href}" x="${-w * esc}" y="${y}" width="${(w * esc).toFixed(0)}" height="${(h * esc).toFixed(0)}" opacity="${noite ? 0.75 : 0.85}"/>`;
-    }).join('');
+  // nuvens pequenas do mapa a atravessar o céu devagar (começam onde estavam no desenho)
+  const nuvens = [[0, 312, 77, 170], [1, 396, 135, 210], [2, 546, 72, 150], [3, 608, 107, 190]].map(([n, x0, y, dur]) => {
+    const nome = `nuvem-${cena}-${n}`, href = img(nome), { w, h } = tamanhos[nome];
+    const atraso = -dur * (x0 + 80) / (W + 80);
+    return `<image class="nuvem" style="animation-duration:${dur}s;animation-delay:${atraso.toFixed(1)}s" href="${href}" x="-80" y="${y}" width="${w}" height="${h}"/>`;
+  }).join('');
 
-  // estrelas a cintilar e brilho da lua (noite) / pétalas a voar (dia)
+  // estrelas do próprio desenho a cintilar e brilho da lua (noite)
   let extras = '';
   if (noite) {
     const estrelas = JSON.parse(readFileSync(join(ASSETS, 'estrelas.json'), 'utf8'));
-    extras += `<circle class="lua" cx="520" cy="42" r="46" fill="url(#brilho)"/>`;
+    extras += `<circle class="lua" cx="488" cy="53" r="52" fill="url(#brilho)"/>`;
     extras += estrelas.map(([x, y], i) =>
       `<path class="brilha" style="animation-delay:${(-(i * 0.53) % 4).toFixed(2)}s;animation-duration:${(2.5 + (i % 5) * 0.6).toFixed(1)}s" d="M${x} ${y - 4}L${x + 1} ${y - 1}L${x + 4} ${y}L${x + 1} ${y + 1}L${x} ${y + 4}L${x - 1} ${y + 1}L${x - 4} ${y}L${x - 1} ${y - 1}Z" fill="#fffbe6"/>`).join('');
-  } else {
-    let p = 5;
-    const r = () => ((p = (p * 9301 + 49297) % 233280) / 233280);
-    extras += Array.from({ length: 16 }, (_, i) =>
-      `<g class="petala" style="animation-delay:${(-r() * 14).toFixed(2)}s;animation-duration:${(10 + r() * 6).toFixed(1)}s"><rect x="${(r() * W).toFixed(0)}" y="-8" width="3" height="2" fill="${['#ffc1d9', '#ffe0ee', '#ffd1e6'][i % 3]}"/></g>`).join('');
   }
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Uma menina de pijama passeia pelo jardim das minhas contribuições no GitHub">
@@ -235,13 +261,25 @@ ${poses.map(kfPose).join('\n')}
 @keyframes boia{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 .f{opacity:0}
 ${fazKfFrames()}
-.coelho{animation:coelho 26s ease-in-out infinite}
-@keyframes coelho{0%,100%{transform:translateX(230px)}45%{transform:translateX(420px)}55%{transform:translateX(420px)}}
+.coelho{animation:coelho 30s ease-in-out infinite}
+@keyframes coelho{0%,100%{transform:translateX(470px)}45%{transform:translateX(700px)}55%{transform:translateX(700px)}}
 .voa{animation:voa 14s ease-in-out infinite}
 @keyframes voa{0%,100%{transform:translate(0,0)}25%{transform:translate(60px,-25px)}50%{transform:translate(120px,10px)}75%{transform:translate(50px,30px)}}
 .passeio{animation-name:passeio;animation-timing-function:linear;animation-iteration-count:infinite}
 @keyframes passeio{from{transform:translateX(-60px)}to{transform:translateX(${W + 60}px)}}
-.brilhoLuz{filter:drop-shadow(0 0 6px #ffe9a8)}
+.roda{transform-origin:0 0;animation:roda 16s linear infinite}
+@keyframes roda{to{transform:rotate(360deg)}}
+.fumo{animation:fumo 4.4s ease-out infinite;opacity:0}
+@keyframes fumo{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:.85}100%{transform:translate(14px,-34px) scale(1.6);opacity:0}}
+.gota{opacity:0;animation:1.2s linear infinite}
+.ge{animation-name:ge}.gd{animation-name:gd}.gt{animation-name:gt}
+@keyframes ge{0%{transform:translate(0,0);opacity:1}100%{transform:translate(-3px,13px);opacity:.2}}
+@keyframes gd{0%{transform:translate(0,0);opacity:1}100%{transform:translate(3px,13px);opacity:.2}}
+@keyframes gt{0%{transform:translate(0,0);opacity:1}100%{transform:translate(0,9px);opacity:0}}
+.pulsa{animation:pulsa 2.6s ease-in-out infinite}
+@keyframes pulsa{0%,100%{opacity:calc(var(--max) * .55)}50%{opacity:var(--max)}}
+.petala2{animation-name:petala2;animation-timing-function:linear;animation-iteration-count:infinite;opacity:0}
+@keyframes petala2{0%{transform:translate(0,0);opacity:0}10%{opacity:1}40%{transform:translate(14px,30px)}70%{transform:translate(4px,55px)}90%{opacity:1}100%{transform:translate(18px,80px);opacity:0}}
 .respira{transform-box:fill-box;transform-origin:bottom center;animation:respira 3s ease-in-out infinite}
 @keyframes respira{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.025)}}
 .nuvem{animation-name:nuvem;animation-timing-function:linear;animation-iteration-count:infinite}
@@ -256,18 +294,19 @@ ${fazKfFrames()}
 @keyframes abana{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 .luz{animation-name:pisca;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
 @keyframes pisca{0%,100%{opacity:.15}50%{opacity:.95}}
-@media (prefers-reduced-motion:reduce){.anda,.pose,.boia,.respira,.planta,.luz,.f,.nuvem,.brilha,.lua,.petala,.coelho,.voa,.passeio{animation:none}.pose{opacity:0}.pose:first-child{opacity:1}}
+@media (prefers-reduced-motion:reduce){.anda,.pose,.boia,.respira,.planta,.luz,.f,.nuvem,.brilha,.lua,.petala,.coelho,.voa,.passeio,.roda,.fumo,.gota,.pulsa,.petala2{animation:none}.pose{opacity:0}.pose:first-child{opacity:1}}
 </style>
-<defs>${defs.join('')}<radialGradient id="brilho"><stop offset="0" stop-color="#fff4c4" stop-opacity=".55"/><stop offset="1" stop-color="#fff4c4" stop-opacity="0"/></radialGradient><clipPath id="cantos"><rect width="${W}" height="${H}" rx="14"/></clipPath></defs>
+<defs>${defs.join('')}<radialGradient id="luzCandeeiro"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".9"/><stop offset=".45" stop-color="#ffd36b" stop-opacity=".45"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient><radialGradient id="brilho"><stop offset="0" stop-color="#fff4c4" stop-opacity=".55"/><stop offset="1" stop-color="#fff4c4" stop-opacity="0"/></radialGradient><clipPath id="cantos"><rect width="${W}" height="${H}" rx="14"/></clipPath></defs>
 <g clip-path="url(#cantos)">
 <image href="${fundo}" x="0" y="0" width="${W}" height="${H}"/>
 ${nuvens}
 ${extras}
-${pirilampos}
-${cenario}
-${plantas}
-<g class="anda">${corpoPoses}</g>
+${mapa}
 ${bichos}
+${plantas}
+${pirilampos}
+<g class="anda">${corpoPoses}</g>
+${frente}
 </g>
 </svg>`;
 }
