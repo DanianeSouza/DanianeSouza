@@ -329,8 +329,7 @@ def titulo(l, m, chave):
     texto, cor = T[l]['tit'][chave], p['bordas'][COR_TIT[chave]]
     pw = largura(texto, 28, 700) + 86
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{esc(texto)}">{estilo()}'
-           f'<rect x="2" y="8" width="{pw:.0f}" height="44" rx="14" fill="{p["sombra"]}" opacity=".18"/>'
-           f'<rect x="0" y="4" width="{pw:.0f}" height="44" rx="14" fill="{p["fundo"]}" stroke="{cor}" stroke-width="3"/>'
+           f'<rect x="1.5" y="5.5" width="{pw:.0f}" height="44" rx="14" fill="{p["fundo"]}" stroke="{cor}" stroke-width="3"/>'
            f'{coracao(16, 14, 4, p["coracao"])}'
            f'<text x="58" y="36" font-size="28" font-weight="700" fill="{p["tinta"]}">{esc(texto)}</text>'
            + ''.join(f'<rect x="{x}" y="24" width="8" height="4" fill="{cor}"/>' for x in range(int(pw + 18), W, 16))
@@ -353,7 +352,6 @@ def ferramentas(l, m):
         for it in itens:
             w = largura(it, 17) + 26
             linhas += (f'<rect x="{x}" y="{y+4}" width="{w:.0f}" height="30" rx="8" fill="{cor}"/>'
-                       f'<rect x="{x}" y="{y+30}" width="{w:.0f}" height="4" rx="2" fill="#000000" opacity=".12"/>'
                        f'<text x="{x+13}" y="{y+25}" font-size="17" fill="{p["chiptxt"]}">{esc(it)}</text>')
             x += w + 10
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
@@ -382,8 +380,10 @@ def cartao(l, m, chave, nome, pp, cor, stack):
         x += w + 8
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
            f'aria-label="{esc(nome)}: {esc(desc)} Stack: {esc(", ".join(stack))}. {esc(pap)}.">{estilo()}'
-           f'<rect x="1.5" y="1.5" width="{W-3}" height="{H-3}" rx="16" fill="{p["fundo"]}" stroke="{borda}" stroke-width="3"/>'
-           f'<clipPath id="k"><rect x="1.5" y="1.5" width="{W-3}" height="{H-3}" rx="16"/></clipPath><rect clip-path="url(#k)" x="0" y="0" width="{W}" height="12" fill="{borda}"/>'
+           f'<clipPath id="k"><rect x="1.5" y="1.5" width="{W-3}" height="{H-3}" rx="16"/></clipPath>'
+           f'<rect x="1.5" y="1.5" width="{W-3}" height="{H-3}" rx="16" fill="{p["fundo"]}"/>'
+           f'<rect clip-path="url(#k)" x="0" y="0" width="{W}" height="12" fill="{borda}"/>'
+           f'<rect x="1.5" y="1.5" width="{W-3}" height="{H-3}" rx="16" fill="none" stroke="{borda}" stroke-width="3"/>'
            f'{estrela(30, 44, 3, p["estrela"])}'
            f'<text x="44" y="52" font-size="{tt}" font-weight="700" fill="{p["tinta"]}">{esc(nome)}</text>'
            f'<rect x="{W-24-wp:.0f}" y="30" width="{wp:.0f}" height="26" rx="13" fill="{p["pill"]}"/>'
@@ -561,9 +561,7 @@ def linha_menu(l, m):
     band = bandeira(l, 0, 0).replace('<g shape-rendering', '<g transform="translate(22 16) scale(2)" shape-rendering', 1)
     band = band.replace('<rect x="-0.5" y="-0.5"', '<rect transform="translate(22 16) scale(2)" x="-0.5" y="-0.5"')
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{esc(nome)}: {esc(frase)}">{estilo()}'
-           f'<rect x="3" y="7" width="{W-4}" height="{H-8}" rx="12" fill="{p["sombra"]}" opacity=".18"/>'
-           f'<rect x="1.5" y="1.5" width="{W-5}" height="{H-7}" rx="12" fill="{p["fundo"]}" stroke="{cor}" stroke-width="3"/>'
-           f'<rect x="1.5" y="1.5" width="10" height="{H-7}" rx="5" fill="{cor}"/>'
+           f'<rect x="1.5" y="1.5" width="{W-3}" height="{H-3}" rx="14" fill="{p["fundo"]}" stroke="{cor}" stroke-width="3"/>'
            f'{band}'
            f'<text x="88" y="38" font-size="26" font-weight="700" fill="{p["tinta"]}">{esc(nome)}</text>'
            f'<text x="{88 + largura(nome, 26, 700) + 20:.0f}" y="37" font-size="17" fill="{p["suave"]}">{esc(frase)}</text>'
