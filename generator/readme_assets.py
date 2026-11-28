@@ -85,6 +85,8 @@ NOME_LINGUA = {'pt': 'PT', 'en': 'EN', 'es': 'ES', 'fr': 'FR'}
 
 T = {
  'pt': dict(
+    factos='A estudar Desenvolvimento de Software (CTeSP) no ISTEC Porto, de 2025 a 2027. À procura de um estágio curricular de 6 meses em 2027. Falo português, espanhol e inglês.',
+    outros='Outros projetos',
     modos=dict(claro='Claro', escuro='Escuro', daltonico='Daltónico'),
     sub='Junior Software Developer · Porto, Portugal',
     tit=dict(sobre='Sobre mim', ferr='Ferramentas', proj='Projetos em destaque', dev='Em desenvolvimento',
@@ -119,6 +121,8 @@ T = {
     alt_stats=('Estatísticas do GitHub', 'Linguagens mais usadas', 'Sequência de contribuições'),
     visitas='VISITAS'),
  'en': dict(
+    factos='Studying Software Development (CTeSP) at ISTEC Porto, 2025 to 2027. Looking for a 6-month curricular internship in 2027. I speak Portuguese, Spanish and English.',
+    outros='More projects',
     modos=dict(claro='Light', escuro='Dark', daltonico='Colorblind'),
     sub='Junior Software Developer · Porto, Portugal',
     tit=dict(sobre='About me', ferr='Toolbox', proj='Featured projects', dev='In progress',
@@ -153,6 +157,8 @@ T = {
     alt_stats=('GitHub stats', 'Most used languages', 'Contribution streak'),
     visitas='VISITS'),
  'es': dict(
+    factos='Estudio Desarrollo de Software (CTeSP) en el ISTEC Porto, de 2025 a 2027. Busco prácticas curriculares de 6 meses en 2027. Hablo portugués, español e inglés.',
+    outros='Otros proyectos',
     modos=dict(claro='Claro', escuro='Oscuro', daltonico='Daltónico'),
     sub='Junior Software Developer · Oporto, Portugal',
     tit=dict(sobre='Sobre mí', ferr='Herramientas', proj='Proyectos destacados', dev='En desarrollo',
@@ -187,6 +193,8 @@ T = {
     alt_stats=('Estadísticas de GitHub', 'Lenguajes más usados', 'Racha de contribuciones'),
     visitas='VISITAS'),
  'fr': dict(
+    factos='J’étudie le Développement Logiciel (CTeSP) à l’ISTEC Porto, de 2025 à 2027. Je cherche un stage de 6 mois en 2027. Je parle portugais, espagnol et anglais, et je lis le français technique.',
+    outros='Autres projets',
     modos=dict(claro='Clair', escuro='Sombre', daltonico='Daltonien'),
     sub='Junior Software Developer · Porto, Portugal',
     tit=dict(sobre='À propos de moi', ferr='Outils', proj='Projets phares', dev='En cours',
@@ -568,14 +576,18 @@ def linha_menu(l, m):
            + '</svg>')
     guardar(f'{m}/menu-{l}.svg', svg)
 
-def corpo(l, desc_ferr, cartoes):
-    """Tudo o que muda com a língua."""
+DESTAQUES = ['gamecat', 'yuta']
+
+def bandeira_svg(l):
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="24" height="16" viewBox="0 0 24 16" role="img" aria-label="{NOME_LINGUA[l]}">'
+           f'{bandeira(l, 0, 0)}</svg>')
+    guardar(f'botoes/bandeira-{l}.svg', svg)
+
+def corpo(l, desc_ferr, cartoes, com):
+    """Tudo o que muda com a língua. com=True: oito cartões e estatísticas; com=False: dois destaques e lista."""
     t, m, pre = T[l], 'auto', ''
     loc_stats, loc_streak = STATS_LOCALE[l]
-    dig = lambda p: ('https://readme-typing-svg.demolab.com?font=Noto+Sans&weight=600&size=24&duration=3500&pause=900'
-                     f'&color={p["digitar"]}&center=true&vCenter=true&width=680&lines='
-                     + ';'.join(quote(s, safe='').replace('%20', '+') for s in t['digitar']))
-    visitas = lambda p: f'https://komarev.com/ghpvc/?username=DanianeSouza&color={p["visitas"]}&style=for-the-badge&label={quote(t["visitas"])}'
+    visitas = lambda p: f'https://komarev.com/ghpvc/?username=DanianeSouza&color={p["visitas"]}&style=flat-square&label={quote(t["visitas"])}'
     st = lambda p: p['stats']
     stats = lambda p: (f'https://github-readme-stats.vercel.app/api?username=DanianeSouza&show_icons=true&hide_border=true&border_radius=16'
                        f'&bg_color={st(p)["bg"]}&title_color={st(p)["title"]}&text_color={st(p)["text"]}&icon_color={st(p)["icon"]}'
@@ -586,102 +598,83 @@ def corpo(l, desc_ferr, cartoes):
                         f'&ring={st(p)["ring"]}&fire={st(p)["fire"]}&currStreakLabel={st(p)["fire"]}&sideLabels={st(p)["icon"].upper()}'
                         f'&currStreakNum={st(p)["text"].upper()}&sideNums={st(p)["text"].upper()}&dates={st(p)["dates"]}&stroke={st(p)["stroke"]}&locale={loc_streak}')
     negrito = lambda x: re.sub(r'[*][*](.+?)[*][*]', r'<b>\1</b>', x)
-    yaml_w = max(len(k) for k, _ in t['yaml']) + 2
-    yaml = '\n'.join(f'{(k + ":").ljust(yaml_w + 1)}{v}' for k, v in t['yaml'])
-    tit = lambda k: imagem(pre, f'{l}/titulo-{k}.svg', m, t['tit'][k], ' width="100%"')
-    cards = '\n'.join(f'  <a href="{PERFIL}/{repo}">{imagem(pre, f"{l}/projeto-{chave}.svg", m, esc(nome) + ": " + esc(desc), " width=\"49%\"")}</a>'
-                      for (chave, _, _, _, _, repo, _), (nome, desc) in zip(PROJETOS, cartoes))
-    jogos = ' ·\n'.join(f'  <a href="https://danianesouza.github.io/{jogo}/">{nome}</a>'
-                        for (chave, _, _, _, _, _, jogo), (nome, _) in zip(PROJETOS, cartoes) if jogo)
-    s1, s2, s3 = t['alt_stats']
-    return f'''<p align="center">
-  {externa(m, dig, ". ".join(t["digitar"]) + ".")}
-</p>
+    info = {chave: (repo, jogo, stack) for chave, _, _, _, stack, repo, jogo in PROJETOS}
+    card = lambda chave, nome, desc: f'  <a href="{PERFIL}/{info[chave][0]}">{imagem(pre, f"{l}/projeto-{chave}.svg", m, esc(nome) + ": " + esc(desc), " width=\"49%\"")}</a>'
+    pares = list(zip([p[0] for p in PROJETOS], cartoes))
+    if com:
+        cards = '\n'.join(card(ch, n, d) for ch, (n, d) in pares)
+        lista = ''
+    else:
+        cards = '\n'.join(card(ch, n, d) for ch, (n, d) in pares if ch in DESTAQUES)
+        lista = f'\n#### {t["outros"]}\n\n' + '\n'.join(
+            f'- [{n}]({PERFIL}/{info[ch][0]}): {d} <sub>{", ".join(info[ch][2])}</sub>' for ch, (n, d) in pares if ch not in DESTAQUES) + '\n'
+    jogos = ', '.join(f'<a href="https://danianesouza.github.io/{info[ch][1]}/">{n}</a>' for ch, (n, _) in pares if info[ch][1])
+    estat = f'''
+### {t["tit"]["stats"]}
 
 <p align="center">
-  {imagem(pre, f"{l}/codigo.svg", m, "daniane.ts", ' width="720"')}
+  {externa(m, stats, t["alt_stats"][0], ' height="165"')}
+  {externa(m, langs, t["alt_stats"][1], ' height="165"')}
 </p>
-
-{tit("sobre")}
+<p align="center">
+  {externa(m, streak, t["alt_stats"][2])}
+</p>
+<p align="center">{externa(m, visitas, t["visitas"])}</p>
+''' if com else ''
+    return f'''
+### {t["tit"]["sobre"]}
 
 {negrito(t["sobre"])}
 
-```yaml
-{yaml}
-```
+{t["factos"]}
 
-{tit("ferr")}
+### {t["tit"]["ferr"]}
 
 <p align="center">
   {imagem(pre, f"{l}/ferramentas.svg", m, esc(desc_ferr), ' width="100%"')}
 </p>
 
-{tit("proj")}
+### {t["tit"]["proj"]}
 
 <p align="center">
 {cards}
 </p>
+{lista}
+{t["jogar"]} {jogos}
 
-<p align="center">
-  <b>{t["jogar"]}</b>
-{jogos}
-</p>
-
-{tit("dev")}
+### {t["tit"]["dev"]}
 
 {negrito(t["dev"])}
-
-{tit("stats")}
-
-<p align="center">
-  {externa(m, stats, s1, ' height="165"')}
-  {externa(m, langs, s2, ' height="165"')}
-</p>
-<p align="center">
-  {externa(m, streak, s3)}
-  {externa(m, visitas, t["visitas"])}
-</p>
-'''
+{estat}'''
 
 def readme(corpos):
-    t, m, pre = T['pt'], 'auto', ''
-    linkedin = lambda p: (f'https://img.shields.io/badge/LinkedIn-Daniane_Souza-{p["badge"][0]}?style=for-the-badge&logo=linkedin'
-                          f'&logoColor={p["badge"][2]}&labelColor={p["badge"][1]}')
     menu = '\n\n'.join(f'''<details>
-<summary>{imagem(pre, f"menu-{x}.svg", m, MENU[x][0] + ": " + MENU[x][1], ' width="94%"')}</summary>
-
+<summary><h2><picture><img src="assets/readme/botoes/bandeira-{x}.svg" alt="" height="18"></picture> {MENU[x][0]}</h2></summary>
 {corpos[x]}
 </details>''' for x in LINGUAS)
-    return f'''<!-- Gerado por generator/readme_assets.py: edita os textos lá e corre o script (não edites este ficheiro à mão).
-     Cada língua é uma secção que abre no próprio perfil; as cores seguem o tema claro ou escuro do GitHub. -->
-<p align="center">
-  {imagem(pre, "pt/cabecalho.svg", m, "Daniane Souza, Junior Software Developer, Porto", ' width="100%"')}
-</p>
+    return f'''<!-- Gerado por generator/readme_assets.py: edita os textos lá e corre o script (não edites este ficheiro à mão). -->
+<h1 align="center">Daniane Souza</h1>
+<p align="center">Junior Software Developer, Porto, Portugal. <a href="https://www.linkedin.com/in/daniane-souza-951142231/">LinkedIn</a></p>
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/DanianeSouza/DanianeSouza/output/mundo.svg" alt="Daniane Souza: pixel art world built from my GitHub contributions" width="100%">
-</p>
-
-<p align="center">
-  <a href="https://www.linkedin.com/in/daniane-souza-951142231/">{externa(m, linkedin, "LinkedIn")}</a>
 </p>
 
 {menu}
 '''
 
 if __name__ == '__main__':
+    import sys
     MODOS = ['claro', 'escuro']          # o README usa estes dois, conforme o tema do GitHub
+    COM = '--sem' not in sys.argv        # --sem: dois projetos em destaque e sem estatísticas
+    for x in LINGUAS:
+        bandeira_svg(x)
     corpos = {}
     for l in LINGUAS:
         for m in MODOS:
-            codigo(l, m)
-            if l == 'pt': cabecalho(l, m)
-            for k in COR_TIT:
-                titulo(l, m, k)
             df = ferramentas(l, m)
             cartoes = [cartao(l, m, chave, nome, p, cor, stack) for chave, nome, p, cor, stack, _, _ in PROJETOS]
-        corpos[l] = corpo(l, df, cartoes)
-        for m in MODOS:
-            linha_menu(l, m)
-    (RAIZ / 'README.md').write_text(readme(corpos), encoding='utf-8')
-    print('escrito README.md')
+        corpos[l] = corpo(l, df, cartoes, COM)
+    destino = RAIZ / 'README.md'
+    destino.write_text(readme(corpos), encoding='utf-8')
+    print('escrito README.md', 'com cartões e estatísticas' if COM else 'com destaques e sem estatísticas')
