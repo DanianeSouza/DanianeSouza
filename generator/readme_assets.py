@@ -110,7 +110,7 @@ NOME_LINGUA = {'pt': 'PT', 'en': 'EN', 'es': 'ES', 'fr': 'FR'}
 T = {
  'pt': dict(
     modos=dict(claro='Claro', escuro='Escuro', daltonico='Daltónico'),
-    sub='Junior Software Developer · Porto',
+    sub='Junior Software Developer · Porto, Portugal',
     tit=dict(sobre='Sobre mim', ferr='Ferramentas', proj='Projetos em destaque', dev='Em desenvolvimento',
              stats='Estatísticas', mundo='O meu mundo de contribuições'),
     grupos=['Linguagens', 'Frameworks', 'Mobile', 'Dados', 'Qualidade e APIs', 'Processo'],
@@ -567,24 +567,50 @@ def externa(m, fazer, alt, extra=''):
     return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="{fazer(P["escuro"])}">'
             f'<img src="{fazer(P["claro"])}" alt="{alt}"{extra}></picture>')
 
-LER_EM = {'en': 'Read in English', 'es': 'Leer en español', 'fr': 'Lire en français'}
+MENU = {
+    'pt': ('Português', 'Projetos, ferramentas e quem sou'),
+    'en': ('English', 'Projects, toolbox and who I am'),
+    'es': ('Español', 'Proyectos, herramientas y quién soy'),
+    'fr': ('Français', 'Projets, outils et qui je suis'),
+}
+STATS_LOCALE = {'pt': ('pt-pt', 'pt'), 'en': ('en', 'en'), 'es': ('es', 'es'), 'fr': ('fr', 'fr')}
 
-def botao_ler(l):
-    rot = LER_EM[l]
-    W, H = int(largura(rot, 17, 700) + 70), 40
-    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{esc(rot)}">{estilo()}'
-           f'<rect x="2" y="6" width="{W-4}" height="{H-8}" rx="10" fill="{C["tinta"]}" opacity=".2"/>'
-           f'<rect x="1.5" y="1.5" width="{W-3}" height="{H-6}" rx="10" fill="{C["branco"]}" stroke="{C["lilas"]}" stroke-width="3"/>'
-           f'{bandeira(l, 12, 9)}'
-           f'<text x="48" y="25" font-size="17" font-weight="700" fill="{C["tinta"]}">{esc(rot)}</text></svg>')
-    guardar(f'botoes/ler-{l}.svg', svg)
+def linha_menu(l, m):
+    """Linha do menu de línguas, como num ecrã de seleção de um jogo em pixel art."""
+    p = P[m]
+    W, H = 900, 64
+    nome, frase = MENU[l]
+    cor = p['bordas'][LINGUAS.index(l)]
+    band = bandeira(l, 0, 0).replace('<g shape-rendering', '<g transform="translate(22 16) scale(2)" shape-rendering', 1)
+    band = band.replace('<rect x="-0.5" y="-0.5"', '<rect transform="translate(22 16) scale(2)" x="-0.5" y="-0.5"')
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{esc(nome)}: {esc(frase)}">{estilo()}'
+           f'<rect x="3" y="7" width="{W-4}" height="{H-8}" rx="12" fill="{p["sombra"]}" opacity=".18"/>'
+           f'<rect x="1.5" y="1.5" width="{W-5}" height="{H-7}" rx="12" fill="{p["fundo"]}" stroke="{cor}" stroke-width="3"/>'
+           f'<rect x="1.5" y="1.5" width="10" height="{H-7}" rx="5" fill="{cor}"/>'
+           f'{band}'
+           f'<text x="88" y="38" font-size="26" font-weight="700" fill="{p["tinta"]}">{esc(nome)}</text>'
+           f'<text x="{88 + largura(nome, 26, 700) + 20:.0f}" y="37" font-size="17" fill="{p["suave"]}">{esc(frase)}</text>'
+           + '</svg>')
+    guardar(f'{m}/menu-{l}.svg', svg)
 
 def corpo(l, desc_ferr, cartoes):
-    """Secções que mudam com a língua (sem cabeçalho, estatísticas nem mundo, que são iguais em todas)."""
+    """Tudo o que muda com a língua."""
     t, m, pre = T[l], 'auto', ''
+    loc_stats, loc_streak = STATS_LOCALE[l]
     dig = lambda p: ('https://readme-typing-svg.demolab.com?font=Pixelify+Sans&weight=500&size=24&duration=3500&pause=900'
                      f'&color={p["digitar"]}&center=true&vCenter=true&width=680&lines='
                      + ';'.join(quote(s, safe='').replace('%20', '+') for s in t['digitar']))
+    visitas = lambda p: f'https://komarev.com/ghpvc/?username=DanianeSouza&color={p["visitas"]}&style=for-the-badge&label={quote(t["visitas"])}'
+    st = lambda p: p['stats']
+    stats = lambda p: (f'https://github-readme-stats.vercel.app/api?username=DanianeSouza&show_icons=true&hide_border=true&border_radius=16'
+                       f'&bg_color={st(p)["bg"]}&title_color={st(p)["title"]}&text_color={st(p)["text"]}&icon_color={st(p)["icon"]}'
+                       f'&ring_color={st(p)["ring"]}&locale={loc_stats}')
+    langs = lambda p: (f'https://github-readme-stats.vercel.app/api/top-langs/?username=DanianeSouza&layout=compact&hide_border=true'
+                       f'&border_radius=16&bg_color={st(p)["bg"]}&title_color={st(p)["title"]}&text_color={st(p)["text"]}&locale={loc_stats}')
+    streak = lambda p: (f'https://streak-stats.demolab.com?user=DanianeSouza&hide_border=true&border_radius=16&background={st(p)["bg"].upper()}'
+                        f'&ring={st(p)["ring"]}&fire={st(p)["fire"]}&currStreakLabel={st(p)["fire"]}&sideLabels={st(p)["icon"].upper()}'
+                        f'&currStreakNum={st(p)["text"].upper()}&sideNums={st(p)["text"].upper()}&dates={st(p)["dates"]}&stroke={st(p)["stroke"]}&locale={loc_streak}')
+    negrito = lambda x: re.sub(r'[*][*](.+?)[*][*]', r'<b>\1</b>', x)
     yaml_w = max(len(k) for k, _ in t['yaml']) + 2
     yaml = '\n'.join(f'{(k + ":").ljust(yaml_w + 1)}{v}' for k, v in t['yaml'])
     tit = lambda k: imagem(pre, f'{l}/titulo-{k}.svg', m, t['tit'][k], ' width="100%"')
@@ -592,6 +618,7 @@ def corpo(l, desc_ferr, cartoes):
                       for (chave, _, _, _, _, repo, _), (nome, desc) in zip(PROJETOS, cartoes))
     jogos = ' ·\n'.join(f'  <a href="https://danianesouza.github.io/{jogo}/">{nome}</a>'
                         for (chave, _, _, _, _, _, jogo), (nome, _) in zip(PROJETOS, cartoes) if jogo)
+    s1, s2, s3 = t['alt_stats']
     return f'''<p align="center">
   {externa(m, dig, ". ".join(t["digitar"]) + ".")}
 </p>
@@ -602,7 +629,7 @@ def corpo(l, desc_ferr, cartoes):
 
 {tit("sobre")}
 
-{re.sub(r'[*][*](.+?)[*][*]', r'<b>\1</b>', t["sobre"])}
+{negrito(t["sobre"])}
 
 ```yaml
 {yaml}
@@ -627,45 +654,9 @@ def corpo(l, desc_ferr, cartoes):
 
 {tit("dev")}
 
-{t["dev"]}
-'''
+{negrito(t["dev"])}
 
-def readme(corpos):
-    t, m, pre, l = T['pt'], 'auto', '', 'pt'
-    linkedin = lambda p: (f'https://img.shields.io/badge/LinkedIn-Daniane_Souza-{p["badge"][0]}?style=for-the-badge&logo=linkedin'
-                          f'&logoColor={p["badge"][2]}&labelColor={p["badge"][1]}')
-    visitas = lambda p: f'https://komarev.com/ghpvc/?username=DanianeSouza&color={p["visitas"]}&style=for-the-badge&label={t["visitas"]}'
-    st = lambda p: p['stats']
-    stats = lambda p: (f'https://github-readme-stats.vercel.app/api?username=DanianeSouza&show_icons=true&hide_border=true&border_radius=16'
-                       f'&bg_color={st(p)["bg"]}&title_color={st(p)["title"]}&text_color={st(p)["text"]}&icon_color={st(p)["icon"]}'
-                       f'&ring_color={st(p)["ring"]}&locale=pt-pt')
-    langs = lambda p: (f'https://github-readme-stats.vercel.app/api/top-langs/?username=DanianeSouza&layout=compact&hide_border=true'
-                       f'&border_radius=16&bg_color={st(p)["bg"]}&title_color={st(p)["title"]}&text_color={st(p)["text"]}&locale=pt-pt')
-    streak = lambda p: (f'https://streak-stats.demolab.com?user=DanianeSouza&hide_border=true&border_radius=16&background={st(p)["bg"].upper()}'
-                        f'&ring={st(p)["ring"]}&fire={st(p)["fire"]}&currStreakLabel={st(p)["fire"]}&sideLabels={st(p)["icon"].upper()}'
-                        f'&currStreakNum={st(p)["text"].upper()}&sideNums={st(p)["text"].upper()}&dates={st(p)["dates"]}&stroke={st(p)["stroke"]}&locale=pt')
-    traducoes = '\n\n'.join(f'''<details>
-<summary><picture><img src="assets/readme/botoes/ler-{x}.svg" alt="{LER_EM[x]}" height="36"></picture></summary>
-
-{corpos[x]}
-<hr>
-</details>''' for x in ['en', 'es', 'fr'])
-    s1, s2, s3 = t['alt_stats']
-    return f'''<!-- Gerado por generator/readme_assets.py: edita os textos lá e corre o script (não edites este ficheiro à mão).
-     As cores seguem sozinhas o tema claro ou escuro do GitHub de quem visita. -->
-<p align="center">
-  {imagem(pre, "pt/cabecalho.svg", m, "Daniane Souza, " + t["sub"], ' width="100%"')}
-</p>
-
-<p align="center">
-  <a href="https://www.linkedin.com/in/daniane-souza-951142231/">{externa(m, linkedin, "LinkedIn")}</a>
-  {externa(m, visitas, t["visitas"])}
-</p>
-
-{traducoes}
-
-{corpos["pt"]}
-{imagem(pre, "pt/titulo-stats.svg", m, t["tit"]["stats"], ' width="100%"')}
+{tit("stats")}
 
 <p align="center">
   {externa(m, stats, s1, ' height="165"')}
@@ -673,19 +664,38 @@ def readme(corpos):
 </p>
 <p align="center">
   {externa(m, streak, s3)}
+  {externa(m, visitas, t["visitas"])}
 </p>
+'''
 
-{imagem(pre, "pt/titulo-mundo.svg", m, t["tit"]["mundo"], ' width="100%"')}
+def readme(corpos):
+    t, m, pre = T['pt'], 'auto', ''
+    linkedin = lambda p: (f'https://img.shields.io/badge/LinkedIn-Daniane_Souza-{p["badge"][0]}?style=for-the-badge&logo=linkedin'
+                          f'&logoColor={p["badge"][2]}&labelColor={p["badge"][1]}')
+    menu = '\n\n'.join(f'''<details>
+<summary>{imagem(pre, f"menu-{x}.svg", m, MENU[x][0] + ": " + MENU[x][1], ' width="94%"')}</summary>
+
+{corpos[x]}
+</details>''' for x in LINGUAS)
+    return f'''<!-- Gerado por generator/readme_assets.py: edita os textos lá e corre o script (não edites este ficheiro à mão).
+     Cada língua é uma secção que abre no próprio perfil; as cores seguem o tema claro ou escuro do GitHub. -->
+<p align="center">
+  {imagem(pre, "pt/cabecalho.svg", m, "Daniane Souza, Junior Software Developer, Porto", ' width="100%"')}
+</p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/DanianeSouza/DanianeSouza/output/mundo.svg" alt="{t["alt_mundo"]}" width="100%">
+  <img src="https://raw.githubusercontent.com/DanianeSouza/DanianeSouza/output/mundo.svg" alt="Daniane Souza: pixel art world built from my GitHub contributions" width="100%">
 </p>
+
+<p align="center">
+  <a href="https://www.linkedin.com/in/daniane-souza-951142231/">{externa(m, linkedin, "LinkedIn")}</a>
+</p>
+
+{menu}
 '''
 
 if __name__ == '__main__':
     MODOS = ['claro', 'escuro']          # o README usa estes dois, conforme o tema do GitHub
-    for x in LER_EM:
-        botao_ler(x)
     corpos = {}
     for l in LINGUAS:
         for m in MODOS:
@@ -696,5 +706,7 @@ if __name__ == '__main__':
             df = ferramentas(l, m)
             cartoes = [cartao(l, m, chave, nome, p, cor, stack) for chave, nome, p, cor, stack, _, _ in PROJETOS]
         corpos[l] = corpo(l, df, cartoes)
+        for m in MODOS:
+            linha_menu(l, m)
     (RAIZ / 'README.md').write_text(readme(corpos), encoding='utf-8')
     print('escrito README.md')
