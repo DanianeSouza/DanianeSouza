@@ -468,22 +468,74 @@ def botao_modo(l, m, ativo):
            f'<text x="36" y="25" font-size="17" font-weight="700" fill="{cor}">{esc(rot)}</text></svg>')
     guardar(f'botoes/modo-{m}-{l}{"-ativo" if ativo else ""}.svg', svg)
 
-# ---------- editor de código: versão da noite (mestre), clara e daltónica ----------
-def codigos():
-    base = (RAIZ / 'assets' / 'code.svg').read_text(encoding='utf-8')
-    trocas = {
-     'claro': {'#2e2466': '#fffafc', '#4b3a8f': '#efe8fc', '#7d6cc0': '#b4a6e6', '#b4a6e6': '#7a6aa8', '#f7a8cf': '#c2407c',
-               '#bfe3ff': '#3d6fd1', '#ffe9a8': '#b7791f', '#ffb3c9': '#c03a6b', '#a8e6cb': '#2f8f5b', '#ece6ff': '#3d2f6e'},
-     'daltonico': {'#2e2466': '#ffffff', '#4b3a8f': '#e8eef5', '#7d6cc0': '#8a8aa0', '#b4a6e6': '#5a5a75', '#f7a8cf': '#0072b2',
-                   '#bfe3ff': '#004f7c', '#ffe9a8': '#b35c00', '#ffb3c9': '#a0447a', '#a8e6cb': '#007a5a', '#ece6ff': '#1a1a2e',
-                   '#e86fa3': '#d55e00', '#6cc79a': '#009e73'},
-    }
-    for m, t in trocas.items():
-        s = re.sub('|'.join(map(re.escape, t)), lambda x: t[x.group(0).lower()], base, flags=re.I)
-        if m == 'claro':
-            s = s.replace('<rect width="720" height="372" rx="12" fill="#fffafc"/>',
-                          '<rect x="1" y="1" width="718" height="370" rx="12" fill="#fffafc" stroke="#c9b6f0" stroke-width="2"/>')
-        (RAIZ / 'assets' / f'code-{m}.svg').write_text(s, encoding='utf-8')
+# ---------- editor de código animado (daniane.ts), por língua e modo ----------
+CODIGO_TXT = {
+    'pt': ('testar, aprender, melhorar', 'Estágio curricular 2027', 'algo novo', '// a compilar...'),
+    'en': ('test, learn, improve', 'Curricular internship 2027', 'something new', '// compiling...'),
+    'es': ('probar, aprender, mejorar', 'Prácticas curriculares 2027', 'algo nuevo', '// compilando...'),
+    'fr': ('tester, apprendre, progresser', 'Stage curriculaire 2027', 'du nouveau', '// compilation...'),
+}
+CODIGO_COR = {
+    'escuro': dict(bg=C['noite'], barra=C['noite2'], borda=None, ln='#7d6cc0', k='#f7a8cf', v=C['ceu'], t=C['lua'], f='#ffb3c9',
+                   s=C['menta'], p='#ece6ff', m=C['ceu'], c='#b4a6e6', pontos=(C['rosaF'], C['lua'], C['verde'])),
+    'claro': dict(bg=C['branco'], barra=C['lilas2'], borda=C['lilas'], ln='#b4a6e6', k='#c2407c', v='#3d6fd1', t='#b7791f', f='#c03a6b',
+                  s='#2f8f5b', p=C['tinta'], m='#3d6fd1', c='#7a6aa8', pontos=(C['rosaF'], '#e8b400', C['verde'])),
+    'daltonico': dict(bg='#ffffff', barra='#e8eef5', borda='#0072b2', ln='#8a8aa0', k='#0072b2', v='#004f7c', t='#b35c00', f='#a0447a',
+                      s='#007a5a', p='#1a1a2e', m='#004f7c', c='#5a5a75', pontos=('#d55e00', '#e69f00', '#009e73')),
+}
+def codigo(l, m):
+    import html as _h
+    mind, procura, build, coment = CODIGO_TXT[l]
+    q = lambda x: f'"{x}"'
+    L = [
+     [("const ", "k"), ("daniane", "v"), (": ", "p"), ("Developer", "t"), (" = {", "p")],
+     [("  role", "f"), (": ", "p"), (q("Junior Software Developer"), "s"), (",", "p")],
+     [("  base", "f"), (": ", "p"), (q("Porto, Portugal"), "s"), (",", "p")],
+     [("  stack", "f"), (": [", "p")] + sum([[(q(x), "s"), (", ", "p")] for x in ["PHP", "Laravel", "C#", "TypeScript", "React"]], []) + [(q("Flutter"), "s"), ("],", "p")],
+     [("  data", "f"), (": [", "p")] + sum([[(q(x), "s"), (", ", "p")] for x in ["MySQL", "SQL Server", "Supabase"]], []) + [(q("Firebase"), "s"), ("],", "p")],
+     [("  apis", "f"), (": [", "p"), (q("Postman"), "s"), (", ", "p"), (q("Insomnia"), "s"), (", ", "p"), (q("Node.js"), "s"), ("],", "p")],
+     [("  mindset", "f"), (": ", "p"), (q(mind), "s"), (",", "p")],
+     [("  lookingFor", "f"), (": ", "p"), (q(procura), "s"), (",", "p")],
+     [("};", "p")],
+     [],
+     [("daniane", "v"), (".", "p"), ("build", "m"), ("(", "p"), (q(build), "s"), (");", "p"), ("  " + coment, "c")],
+    ]
+    cor = CODIGO_COR[m]
+    CH, LH, X0, Y0, CICLO, CPS, W = 8.4, 24, 64, 78, 16.0, 38, 720
+    H = Y0 + LH * len(L) + 30
+    css, corpo, t = [], [], 0.4
+    for i, linha in enumerate(L):
+        y = Y0 + i * LH
+        n = sum(len(s) for s, _ in linha)
+        corpo.append(f'<text class="ln" x="40" y="{y}" text-anchor="end">{i+1}</text>')
+        if not n:
+            continue
+        dur = n / CPS
+        a, b = t / CICLO * 100, (t + dur) / CICLO * 100
+        css.append(f"@keyframes l{i}{{0%,{a:.2f}%{{width:0}}{b:.2f}%,94%{{width:{n*CH+2:.0f}px}}97%,100%{{width:0}}}}"
+                   f"#r{i}{{animation:l{i} {CICLO}s steps({n}) infinite}}")
+        spans = ''.join(f'<tspan class="{c}">{_h.escape(s)}</tspan>' for s, c in linha)
+        corpo.append(f'<clipPath id="c{i}"><rect id="r{i}" x="{X0}" y="{y-17}" height="{LH}" width="0"/></clipPath>'
+                     f'<text x="{X0}" y="{y}" clip-path="url(#c{i})" xml:space="preserve">{spans}</text>')
+        t += dur + 0.25
+    ult = len(L) - 1
+    borda = f' stroke="{cor["borda"]}" stroke-width="2"' if cor['borda'] else ''
+    p1, p2, p3 = cor['pontos']
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="daniane.ts">'
+           '<style>text{font:14px ui-monospace,"Cascadia Code","Fira Code",Consolas,Menlo,monospace}'
+           + ''.join(f'.{k}{{fill:{cor[k]}}}' for k in ['ln', 'k', 'v', 't', 'f', 's', 'p', 'm', 'c'])
+           + ''.join(css)
+           + f'@keyframes blink{{0%,49%{{opacity:1}}50%,100%{{opacity:0}}}}.cur{{animation:blink 1s step-end infinite;fill:{cor["m"]}}}'
+           '@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>'
+           f'<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="12" fill="{cor["bg"]}"{borda}/>'
+           f'<path d="M1 13a12 12 0 0 1 12-12h{W-26}a12 12 0 0 1 12 12v27H1z" fill="{cor["barra"]}"/>'
+           f'<circle cx="22" cy="20" r="6" fill="{p1}"/><circle cx="42" cy="20" r="6" fill="{p2}"/><circle cx="62" cy="20" r="6" fill="{p3}"/>'
+           f'<text x="{W/2}" y="25" text-anchor="middle" fill="{cor["c"]}" style="font-size:13px">daniane.ts</text>'
+           + ''.join(corpo)
+           + f'<rect class="cur" x="{X0 + sum(len(s) for s, _ in L[ult]) * CH + 4:.1f}" y="{Y0 + ult * LH - 15}" width="8" height="18"/></svg>')
+    destino = SAIDA / m / l / 'codigo.svg'
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_text(svg, encoding='utf-8')
 
 # ======================================================================
 # READMEs: uma página por língua e modo ("auto" segue o tema do GitHub)
@@ -515,37 +567,24 @@ def externa(m, fazer, alt, extra=''):
     return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="{fazer(P["escuro"])}">'
             f'<img src="{fazer(P["claro"])}" alt="{alt}"{extra}></picture>')
 
-def readme(l, m, desc_ferr, cartoes):
-    t = T[l]
-    pre = '' if caminho(l, m) == 'README.md' else '../'
-    b = f'{pre}assets/readme/botoes'
-    linguas = '\n'.join(f'  <a href="{url(x, m)}"><img src="{b}/lingua-{x}{"-ativo" if x == l else ""}.svg" alt="{NOME_LINGUA[x]}" height="36"></a>'
-                        for x in LINGUAS)
-    modos = '\n'.join(f'  <a href="{url(l, "auto" if x == m else x)}"><img src="{b}/modo-{x}-{l}{"-ativo" if x == m else ""}.svg" alt="{t["modos"][x]}" height="36"></a>'
-                      for x in MODOS)
+LER_EM = {'en': 'Read in English', 'es': 'Leer en español', 'fr': 'Lire en français'}
+
+def botao_ler(l):
+    rot = LER_EM[l]
+    W, H = int(largura(rot, 17, 700) + 70), 40
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{esc(rot)}">{estilo()}'
+           f'<rect x="2" y="6" width="{W-4}" height="{H-8}" rx="10" fill="{C["tinta"]}" opacity=".2"/>'
+           f'<rect x="1.5" y="1.5" width="{W-3}" height="{H-6}" rx="10" fill="{C["branco"]}" stroke="{C["lilas"]}" stroke-width="3"/>'
+           f'{bandeira(l, 12, 9)}'
+           f'<text x="48" y="25" font-size="17" font-weight="700" fill="{C["tinta"]}">{esc(rot)}</text></svg>')
+    guardar(f'botoes/ler-{l}.svg', svg)
+
+def corpo(l, desc_ferr, cartoes):
+    """Secções que mudam com a língua (sem cabeçalho, estatísticas nem mundo, que são iguais em todas)."""
+    t, m, pre = T[l], 'auto', ''
     dig = lambda p: ('https://readme-typing-svg.demolab.com?font=Pixelify+Sans&weight=500&size=24&duration=3500&pause=900'
                      f'&color={p["digitar"]}&center=true&vCenter=true&width=680&lines='
                      + ';'.join(quote(s, safe='').replace('%20', '+') for s in t['digitar']))
-    linkedin = lambda p: (f'https://img.shields.io/badge/LinkedIn-Daniane_Souza-{p["badge"][0]}?style=for-the-badge&logo=linkedin'
-                          f'&logoColor={p["badge"][2]}&labelColor={p["badge"][1]}')
-    visitas = lambda p: f'https://komarev.com/ghpvc/?username=DanianeSouza&color={p["visitas"]}&style=for-the-badge&label={t["visitas"]}'
-    st = lambda p: p['stats']
-    stats = lambda p: (f'https://github-readme-stats.vercel.app/api?username=DanianeSouza&show_icons=true&hide_border=true&border_radius=16'
-                       f'&bg_color={st(p)["bg"]}&title_color={st(p)["title"]}&text_color={st(p)["text"]}&icon_color={st(p)["icon"]}'
-                       f'&ring_color={st(p)["ring"]}&locale={l}')
-    langs = lambda p: (f'https://github-readme-stats.vercel.app/api/top-langs/?username=DanianeSouza&layout=compact&hide_border=true'
-                       f'&border_radius=16&bg_color={st(p)["bg"]}&title_color={st(p)["title"]}&text_color={st(p)["text"]}&locale={l}')
-    streak = lambda p: (f'https://streak-stats.demolab.com?user=DanianeSouza&hide_border=true&border_radius=16&background={st(p)["bg"].upper()}'
-                        f'&ring={st(p)["ring"]}&fire={st(p)["fire"]}&currStreakLabel={st(p)["fire"]}&sideLabels={st(p)["icon"].upper()}'
-                        f'&currStreakNum={st(p)["text"].upper()}&sideNums={st(p)["text"].upper()}&dates={st(p)["dates"]}&stroke={st(p)["stroke"]}&locale={l}')
-    mundo = lambda p: f'https://raw.githubusercontent.com/DanianeSouza/DanianeSouza/output/{p["mundo"]}'
-    if m == 'auto':
-        codigo = (f'<picture><source media="(prefers-color-scheme: dark)" srcset="{pre}assets/code.svg">'
-                  f'<img src="{pre}assets/code-claro.svg" alt="daniane.ts" width="720"></picture>')
-        mundo_html = f'<img src="https://raw.githubusercontent.com/DanianeSouza/DanianeSouza/output/mundo.svg" alt="{t["alt_mundo"]}" width="100%">'
-    else:
-        codigo = f'<img src="{pre}assets/{"code.svg" if m == "escuro" else f"code-{m}.svg"}" alt="daniane.ts" width="720">'
-        mundo_html = f'<img src="{mundo(P[m])}" alt="{t["alt_mundo"]}" width="100%">'
     yaml_w = max(len(k) for k, _ in t['yaml']) + 2
     yaml = '\n'.join(f'{(k + ":").ljust(yaml_w + 1)}{v}' for k, v in t['yaml'])
     tit = lambda k: imagem(pre, f'{l}/titulo-{k}.svg', m, t['tit'][k], ' width="100%"')
@@ -553,35 +592,17 @@ def readme(l, m, desc_ferr, cartoes):
                       for (chave, _, _, _, _, repo, _), (nome, desc) in zip(PROJETOS, cartoes))
     jogos = ' ·\n'.join(f'  <a href="https://danianesouza.github.io/{jogo}/">{nome}</a>'
                         for (chave, _, _, _, _, _, jogo), (nome, _) in zip(PROJETOS, cartoes) if jogo)
-    s1, s2, s3 = t['alt_stats']
-    return f'''<!-- Gerado por generator/readme_assets.py: edita os textos lá e corre o script (não edites este ficheiro à mão). -->
-<p align="center">
-{linguas}
-</p>
-<p align="center">
-{modos}
-</p>
-
-<p align="center">
-  {imagem(pre, f"{l}/cabecalho.svg", m, "Daniane Souza, " + t["sub"], ' width="100%"')}
-</p>
-
-<p align="center">
+    return f'''<p align="center">
   {externa(m, dig, ". ".join(t["digitar"]) + ".")}
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/daniane-souza-951142231/">{externa(m, linkedin, "LinkedIn")}</a>
-  {externa(m, visitas, t["visitas"])}
-</p>
-
-<p align="center">
-  {codigo}
+  {imagem(pre, f"{l}/codigo.svg", m, "daniane.ts", ' width="720"')}
 </p>
 
 {tit("sobre")}
 
-{t["sobre"]}
+{re.sub(r'[*][*](.+?)[*][*]', r'<b>\1</b>', t["sobre"])}
 
 ```yaml
 {yaml}
@@ -607,8 +628,44 @@ def readme(l, m, desc_ferr, cartoes):
 {tit("dev")}
 
 {t["dev"]}
+'''
 
-{tit("stats")}
+def readme(corpos):
+    t, m, pre, l = T['pt'], 'auto', '', 'pt'
+    linkedin = lambda p: (f'https://img.shields.io/badge/LinkedIn-Daniane_Souza-{p["badge"][0]}?style=for-the-badge&logo=linkedin'
+                          f'&logoColor={p["badge"][2]}&labelColor={p["badge"][1]}')
+    visitas = lambda p: f'https://komarev.com/ghpvc/?username=DanianeSouza&color={p["visitas"]}&style=for-the-badge&label={t["visitas"]}'
+    st = lambda p: p['stats']
+    stats = lambda p: (f'https://github-readme-stats.vercel.app/api?username=DanianeSouza&show_icons=true&hide_border=true&border_radius=16'
+                       f'&bg_color={st(p)["bg"]}&title_color={st(p)["title"]}&text_color={st(p)["text"]}&icon_color={st(p)["icon"]}'
+                       f'&ring_color={st(p)["ring"]}&locale=pt-pt')
+    langs = lambda p: (f'https://github-readme-stats.vercel.app/api/top-langs/?username=DanianeSouza&layout=compact&hide_border=true'
+                       f'&border_radius=16&bg_color={st(p)["bg"]}&title_color={st(p)["title"]}&text_color={st(p)["text"]}&locale=pt-pt')
+    streak = lambda p: (f'https://streak-stats.demolab.com?user=DanianeSouza&hide_border=true&border_radius=16&background={st(p)["bg"].upper()}'
+                        f'&ring={st(p)["ring"]}&fire={st(p)["fire"]}&currStreakLabel={st(p)["fire"]}&sideLabels={st(p)["icon"].upper()}'
+                        f'&currStreakNum={st(p)["text"].upper()}&sideNums={st(p)["text"].upper()}&dates={st(p)["dates"]}&stroke={st(p)["stroke"]}&locale=pt')
+    traducoes = '\n\n'.join(f'''<details>
+<summary><img src="assets/readme/botoes/ler-{x}.svg" alt="{LER_EM[x]}" height="36"></summary>
+
+{corpos[x]}
+<hr>
+</details>''' for x in ['en', 'es', 'fr'])
+    s1, s2, s3 = t['alt_stats']
+    return f'''<!-- Gerado por generator/readme_assets.py: edita os textos lá e corre o script (não edites este ficheiro à mão).
+     As cores seguem sozinhas o tema claro ou escuro do GitHub de quem visita. -->
+<p align="center">
+  {imagem(pre, "pt/cabecalho.svg", m, "Daniane Souza, " + t["sub"], ' width="100%"')}
+</p>
+
+<p align="center">
+  <a href="https://www.linkedin.com/in/daniane-souza-951142231/">{externa(m, linkedin, "LinkedIn")}</a>
+  {externa(m, visitas, t["visitas"])}
+</p>
+
+{traducoes}
+
+{corpos["pt"]}
+{imagem(pre, "pt/titulo-stats.svg", m, t["tit"]["stats"], ' width="100%"')}
 
 <p align="center">
   {externa(m, stats, s1, ' height="165"')}
@@ -618,27 +675,26 @@ def readme(l, m, desc_ferr, cartoes):
   {externa(m, streak, s3)}
 </p>
 
-{tit("mundo")}
+{imagem(pre, "pt/titulo-mundo.svg", m, t["tit"]["mundo"], ' width="100%"')}
 
 <p align="center">
-  {mundo_html}
+  <img src="https://raw.githubusercontent.com/DanianeSouza/DanianeSouza/output/mundo.svg" alt="{t["alt_mundo"]}" width="100%">
 </p>
 '''
 
 if __name__ == '__main__':
-    for x in LINGUAS:
-        botao_lingua(x, False); botao_lingua(x, True)
-        for m in MODOS:
-            botao_modo(x, m, False); botao_modo(x, m, True)
-    (RAIZ / 'i18n').mkdir(exist_ok=True)
+    MODOS = ['claro', 'escuro']          # o README usa estes dois, conforme o tema do GitHub
+    for x in LER_EM:
+        botao_ler(x)
+    corpos = {}
     for l in LINGUAS:
         for m in MODOS:
-            cabecalho(l, m)
+            codigo(l, m)
+            if l == 'pt': cabecalho(l, m)
             for k in COR_TIT:
                 titulo(l, m, k)
             df = ferramentas(l, m)
             cartoes = [cartao(l, m, chave, nome, p, cor, stack) for chave, nome, p, cor, stack, _, _ in PROJETOS]
-        for m in ['auto'] + MODOS:
-            (RAIZ / caminho(l, m)).write_text(readme(l, m, df, cartoes), encoding='utf-8')
-            print('escrito', caminho(l, m))
-    codigos()
+        corpos[l] = corpo(l, df, cartoes)
+    (RAIZ / 'README.md').write_text(readme(corpos), encoding='utf-8')
+    print('escrito README.md')
