@@ -32,7 +32,6 @@ const PLANTAS_Y = 284;            // base da fila de plantas (na relva, por baix
 const MARGEM = 34;
 const VEL = 62;                   // velocidade a flutuar (px/s)
 const PARAGEM = 3.2;              // tempo de cada paragem (s)
-const FADE = 0.8;
 
 const ACOES = ['dormir', 'comer', 'regar', 'gato', 'cao'];
 
@@ -93,8 +92,9 @@ function gerarSVG(semanas, cena) {
   const noite = cena === 'noite';
   const paragens = escolherParagens(semanas);
 
-  // linha do tempo: flutua até cada paragem, faz a ação, segue; no fim desaparece
-  const xIni = -30, xFim = W + 30;
+  // linha do tempo: flutua da esquerda para a direita parando em cada atividade,
+  // descansa na ponta, vira-se e volta a flutuar devagar até ao início (sem saltos).
+  const xIni = 46, xFim = W - 46, DESCANSO = 1.6;
   const eventos = []; // {t, x, pose}
   let t = 0, x = xIni;
   eventos.push({ t, x, pose: 'flutuar' });
@@ -106,14 +106,22 @@ function gerarSVG(semanas, cena) {
     eventos.push({ t, x, pose: p.acao });
     eventos.push({ t: t + 0.01, x, pose: 'flutuar' });
   }
-  t += (xFim - x) / VEL;
-  eventos.push({ t, x: xFim, pose: 'flutuar' });
-  const ciclo = t + FADE;
+  t += (xFim - x) / VEL; x = xFim;
+  eventos.push({ t, x, pose: 'flutuar' });
+  t += DESCANSO;
+  eventos.push({ t, x, pose: 'flutuar' });
+  const tVira1 = t;
+  t += (xFim - xIni) / VEL;
+  eventos.push({ t, x: xIni, pose: 'flutuar' });
+  const tVira2 = t;
+  t += DESCANSO;
+  eventos.push({ t, x: xIni, pose: 'flutuar' });
+  const ciclo = t;
   const pct = v => `${((v / ciclo) * 100).toFixed(3)}%`;
 
-  // movimento horizontal
-  const kfMove = eventos.map(e => `${pct(e.t)}{transform:translateX(${e.x.toFixed(1)}px)}`).join('')
-    + `100%{transform:translateX(${xIni}px)}`;
+  // movimento horizontal e viragem
+  const kfMove = eventos.map(e => `${pct(e.t)}{transform:translateX(${e.x.toFixed(1)}px)}`).join('');
+  const kfVira = `0%{transform:scaleX(1)}${pct(tVira1)}{transform:scaleX(-1)}${pct(tVira2)}{transform:scaleX(1)}100%{transform:scaleX(1)}`;
 
   // visibilidade de cada pose (só uma visível de cada vez)
   const poses = ['flutuar', ...new Set(paragens.map(p => p.acao))];
@@ -124,8 +132,7 @@ function gerarSVG(semanas, cena) {
       const v = e.pose === pose ? 1 : 0;
       if (v !== anterior) { k.push(`${pct(e.t)}{opacity:${v}}`); anterior = v; }
     }
-    k.push(`${pct(ciclo - FADE)}{opacity:${pose === 'flutuar' ? 1 : 0}}100%{opacity:0}`);
-    return `@keyframes v-${pose}{0%{opacity:${pose === 'flutuar' ? 1 : 0}}${k.join('')}}`;
+    return `@keyframes v-${pose}{0%{opacity:${pose === 'flutuar' ? 1 : 0}}${k.join('')}100%{opacity:${pose === 'flutuar' ? 1 : 0}}}`;
   };
 
   // Registo de frames: cada imagem entra uma vez em <defs> e é reutilizada com <use>.
@@ -157,13 +164,15 @@ function gerarSVG(semanas, cena) {
   // Cada pose: animação do PixelLab (assets/mundo/anim/<pose>/*.png) se existir,
   // senão a imagem parada (assets/mundo/<pose>.png).
   const ESCALA = 0.8;         // os frames têm 128 px; mostram-se a ~102 px
+  // os desenhos do PixelLab vêm com tamanhos diferentes; este fator iguala o tamanho da menina em todas as poses
+  const FATOR = { flutuar: 1.12, dormir: 1.0, comer: 0.97, regar: 0.97, gato: 0.84, cao: 0.8 };
   const FRAME = { flutuar: 0.13, dormir: 0.28, comer: 0.17, regar: 0.15, gato: 0.14, cao: 0.14 };
   const sprite = pose => {
     const pasta = join(ASSETS, 'anim', pose);
     const baixo = pose === 'flutuar' ? CHAO - 8 : CHAO;
     const classe = pose === 'flutuar' ? 'boia' : '';
     if (existsSync(pasta)) {
-      return `<g class="pose" style="animation-name:v-${pose}"><g class="${classe}">${animado(pose, 0, baixo + 2, ESCALA, FRAME[pose] || 0.15)}</g></g>`;
+      return `<g class="pose" style="animation-name:v-${pose}"><g class="${classe}">${animado(pose, 0, baixo + 2, ESCALA * (FATOR[pose] || 1), FRAME[pose] || 0.15)}</g></g>`;
     }
     const href = img(pose);
     const { w, h } = tamanhos[pose];
@@ -209,12 +218,10 @@ function gerarSVG(semanas, cena) {
     `<g class="petala2" style="animation-delay:${(-r() * 9).toFixed(2)}s;animation-duration:${(6 + r() * 4).toFixed(1)}s"><rect x="${(152 + r() * 60).toFixed(0)}" y="${(148 + r() * 20).toFixed(0)}" width="3" height="2" fill="${['#ffc1d9', '#ffe0ee', '#f7a8cf'][i % 3]}"/></g>`).join('');
 
   // bichinhos: borboletas nas flores (dia), mocho na placa (noite), coelhinho na relva,
-  // gatinho e cãozinho a passear pelo caminho
+  
   if (tem('borboleta') && !noite) bichos += [[100, 200, 0], [680, 188, -5], [840, 205, -9]].map(([x, y, d]) =>
     `<g class="voa" style="animation-delay:${d}s"><g transform="translate(${x},${y})">${animado('borboleta', 0, 0, 0.6, 0.07)}</g></g>`).join('');
   if (tem('mocho') && noite) bichos += animado('mocho', 786, 201, 0.7, 0.25);
-  if (tem('gatinho')) bichos += `<g class="passeio" style="animation-duration:46s;animation-delay:-12s">${animado('gatinho', 0, 262, 0.62, 0.16, { vaivem: true })}</g>`;
-  if (tem('cao_solo')) bichos += `<g class="passeio" style="animation-duration:58s;animation-delay:-35s">${animado('cao_solo', 0, 263, 0.66, 0.16, { vaivem: true })}</g>`;
   let frente = '';
   if (tem('coelhinho')) frente += animado('coelhinho', 0, 300, 0.7, 0.11, { classe: 'coelho' });
 
@@ -255,6 +262,8 @@ function gerarSVG(semanas, cena) {
 <style>
 .anda{animation:mover ${ciclo.toFixed(2)}s linear infinite}
 @keyframes mover{${kfMove}}
+.vira{animation:vira ${ciclo.toFixed(2)}s step-end infinite}
+@keyframes vira{${kfVira}}
 .pose{opacity:0;animation-duration:${ciclo.toFixed(2)}s;animation-timing-function:step-end;animation-iteration-count:infinite}
 ${poses.map(kfPose).join('\n')}
 .boia{animation:boia 2.4s ease-in-out infinite}
@@ -294,7 +303,7 @@ ${fazKfFrames()}
 @keyframes abana{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 .luz{animation-name:pisca;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
 @keyframes pisca{0%,100%{opacity:.15}50%{opacity:.95}}
-@media (prefers-reduced-motion:reduce){.anda,.pose,.boia,.respira,.planta,.luz,.f,.nuvem,.brilha,.lua,.petala,.coelho,.voa,.passeio,.roda,.fumo,.gota,.pulsa,.petala2{animation:none}.pose{opacity:0}.pose:first-child{opacity:1}}
+@media (prefers-reduced-motion:reduce){.anda,.pose,.boia,.respira,.planta,.luz,.f,.nuvem,.brilha,.lua,.petala,.coelho,.voa,.passeio,.vira,.roda,.fumo,.gota,.pulsa,.petala2{animation:none}.pose{opacity:0}.pose:first-child{opacity:1}}
 </style>
 <defs>${defs.join('')}<radialGradient id="luzCandeeiro"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".9"/><stop offset=".45" stop-color="#ffd36b" stop-opacity=".45"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient><radialGradient id="brilho"><stop offset="0" stop-color="#fff4c4" stop-opacity=".55"/><stop offset="1" stop-color="#fff4c4" stop-opacity="0"/></radialGradient><clipPath id="cantos"><rect width="${W}" height="${H}" rx="14"/></clipPath></defs>
 <g clip-path="url(#cantos)">
@@ -305,7 +314,7 @@ ${mapa}
 ${bichos}
 ${plantas}
 ${pirilampos}
-<g class="anda">${corpoPoses}</g>
+<g class="anda"><g class="vira">${corpoPoses}</g></g>
 ${frente}
 </g>
 </svg>`;
