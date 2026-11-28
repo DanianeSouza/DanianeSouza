@@ -102,12 +102,9 @@ e a arte é feita em pixel art. O código é privado porque vai ser um jogo a s�
   <img src="https://streak-stats.demolab.com?user=DanianeSouza&hide_border=true&theme=tokyonight&background=0d1117&ring=4f8cff&fire=4f8cff&currStreakLabel=4f8cff" alt="Sequência de contribuições">
 </p>
 
-<!-- Dois gatinhos siameses a correr pelo gráfico de contribuições: gerado todos os dias por generator/gatos.mjs (.github/workflows/gatos.yml) -->
+<!-- Mundo em pixel art gerado todos os dias a partir das contribuições (.github/workflows/mundo.yml) -->
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/DanianeSouza/DanianeSouza/output/gatos-dark.svg">
-    <img src="https://raw.githubusercontent.com/DanianeSouza/DanianeSouza/output/gatos.svg" alt="Dois gatinhos siameses a correr pelo meu gráfico de contribuições">
-  </picture>
+  <img src="https://raw.githubusercontent.com/DanianeSouza/DanianeSouza/output/gitworld.svg" alt="O meu gráfico de contribuições transformado num mundo em pixel art" width="100%">
 </p>
 
 <p align="center">

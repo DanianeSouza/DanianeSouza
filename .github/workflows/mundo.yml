@@ -1,0 +1,30 @@
+name: Mundo em pixel art
+
+on:
+  schedule:
+    - cron: "0 3 * * *"    # todos os dias às 03:00 (UTC)
+  workflow_dispatch:        # permite correr à mão em Actions > Run workflow
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  gerar:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Gerar o mundo a partir das contribuições
+        uses: Dasmat13/git-world-action@main
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          svg_out_path: dist/gitworld.svg
+
+      - name: Publicar no ramo output
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
