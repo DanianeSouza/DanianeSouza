@@ -18,7 +18,7 @@
 // Sem dependências: Node.js 18+.
 // =============================================================================
 
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -37,19 +37,8 @@ const ACOES = ['dormir', 'comer', 'regar', 'gato', 'cao'];
 
 // ------------------------------------------------------------------ imagens
 const tamanhos = {};
-// Guarda só os blocos de imagem do PNG (tira metadados), para o SVG ficar leve.
-function limparPNG(buf) {
-  const manter = new Set(['IHDR', 'PLTE', 'tRNS', 'IDAT', 'IEND']);
-  const partes = [buf.subarray(0, 8)];
-  for (let i = 8; i < buf.length;) {
-    const len = buf.readUInt32BE(i), tipo = buf.toString('ascii', i + 4, i + 8);
-    if (manter.has(tipo)) partes.push(buf.subarray(i, i + 12 + len));
-    i += 12 + len;
-  }
-  return Buffer.concat(partes);
-}
 function img(nome) {
-  const buf = limparPNG(readFileSync(join(ASSETS, `${nome}.png`)));
+  const buf = readFileSync(join(ASSETS, `${nome}.png`));
   tamanhos[nome] = { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) };
   return `data:image/png;base64,${buf.toString('base64')}`;
 }
@@ -138,13 +127,32 @@ function gerarSVG(semanas, cena) {
     return `@keyframes v-${pose}{0%{opacity:${pose === 'flutuar' ? 1 : 0}}${k.join('')}}`;
   };
 
+  // Cada pose: animação do PixelLab (assets/mundo/anim/<pose>/*.png) se existir,
+  // senão a imagem parada (assets/mundo/<pose>.png).
+  const ESCALA = 0.8;         // os frames têm 128 px; mostram-se a ~102 px
+  const FRAME = { flutuar: 0.13, dormir: 0.28, comer: 0.17, regar: 0.15, gato: 0.17, cao: 0.17 };
   const sprite = pose => {
+    const pasta = join(ASSETS, 'anim', pose);
+    const baixo = pose === 'flutuar' ? CHAO - 8 : CHAO;
+    const classe = pose === 'flutuar' ? 'boia' : '';
+    if (existsSync(pasta)) {
+      const ficheiros = readdirSync(pasta).filter(f => f.endsWith('.png')).sort().slice(1); // o 0 é a imagem original
+      const n = ficheiros.length, dt = FRAME[pose] || 0.15, tam = 128 * ESCALA;
+      const frames = ficheiros.map((f, i) => {
+        const href = img(join('anim', pose, f.replace('.png', '')));
+        return `<image class="f" style="animation:fr${n} ${(n * dt).toFixed(2)}s step-end ${(i * dt).toFixed(2)}s infinite" href="${href}" x="${(-tam / 2).toFixed(1)}" y="${(baixo - tam).toFixed(1)}" width="${tam.toFixed(1)}" height="${tam.toFixed(1)}"/>`;
+      }).join('');
+      framesUsados.add(n);
+      return `<g class="pose" style="animation-name:v-${pose}"><g class="${classe}">${frames}</g></g>`;
+    }
     const href = img(pose);
     const { w, h } = tamanhos[pose];
-    const baixo = pose === 'flutuar' ? CHAO - 10 : CHAO;
-    return `<g class="pose" style="animation-name:v-${pose}"><g class="${pose === 'flutuar' ? 'boia' : pose === 'dormir' ? 'respira' : ''}">
+    return `<g class="pose" style="animation-name:v-${pose}"><g class="${classe || (pose === 'dormir' ? 'respira' : '')}">
       <image href="${href}" x="${(-w / 2).toFixed(1)}" y="${baixo - h}" width="${w}" height="${h}"/></g></g>`;
   };
+  const framesUsados = new Set();
+  const corpoPoses = poses.map(sprite).join('');
+  const kfFrames = [...framesUsados].map(n => `@keyframes fr${n}{0%{opacity:1}${(100 / n).toFixed(3)}%{opacity:0}100%{opacity:0}}`).join('');
 
   // jardim: uma planta por semana
   const passo = (W - 2 * MARGEM) / semanas.length;
@@ -163,6 +171,27 @@ function gerarSVG(semanas, cena) {
 
   const fundo = img(`fundo-${cena}`);
 
+  // nuvens extra a passar devagar (recortadas do próprio fundo)
+  const nuvens = [[0, 30, 0.55, 150, 0], [2, 70, 0.9, 110, -60], [0, 8, 0.4, 190, -120], [2, 100, 0.7, 130, -30]]
+    .map(([n, y, esc, dur, atraso]) => {
+      const nome = `nuvem-${cena}-${n}`, href = img(nome), { w, h } = tamanhos[nome];
+      return `<image class="nuvem" style="animation-duration:${dur}s;animation-delay:${atraso}s" href="${href}" x="${-w * esc}" y="${y}" width="${(w * esc).toFixed(0)}" height="${(h * esc).toFixed(0)}" opacity="${noite ? 0.75 : 0.85}"/>`;
+    }).join('');
+
+  // estrelas a cintilar e brilho da lua (noite) / pétalas a voar (dia)
+  let extras = '';
+  if (noite) {
+    const estrelas = JSON.parse(readFileSync(join(ASSETS, 'estrelas.json'), 'utf8'));
+    extras += `<circle class="lua" cx="520" cy="42" r="46" fill="url(#brilho)"/>`;
+    extras += estrelas.map(([x, y], i) =>
+      `<path class="brilha" style="animation-delay:${(-(i * 0.53) % 4).toFixed(2)}s;animation-duration:${(2.5 + (i % 5) * 0.6).toFixed(1)}s" d="M${x} ${y - 4}L${x + 1} ${y - 1}L${x + 4} ${y}L${x + 1} ${y + 1}L${x} ${y + 4}L${x - 1} ${y + 1}L${x - 4} ${y}L${x - 1} ${y - 1}Z" fill="#fffbe6"/>`).join('');
+  } else {
+    let p = 5;
+    const r = () => ((p = (p * 9301 + 49297) % 233280) / 233280);
+    extras += Array.from({ length: 16 }, (_, i) =>
+      `<g class="petala" style="animation-delay:${(-r() * 14).toFixed(2)}s;animation-duration:${(10 + r() * 6).toFixed(1)}s"><rect x="${(r() * W).toFixed(0)}" y="-8" width="3" height="2" fill="${['#ffc1d9', '#ffe0ee', '#ffd1e6'][i % 3]}"/></g>`).join('');
+  }
+
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Uma menina de pijama passeia pelo jardim das minhas contribuições no GitHub">
 <style>
 .anda{animation:mover ${ciclo.toFixed(2)}s linear infinite}
@@ -170,21 +199,33 @@ function gerarSVG(semanas, cena) {
 .pose{opacity:0;animation-duration:${ciclo.toFixed(2)}s;animation-timing-function:step-end;animation-iteration-count:infinite}
 ${poses.map(kfPose).join('\n')}
 .boia{animation:boia 2.4s ease-in-out infinite}
-@keyframes boia{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes boia{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.f{opacity:0}
+${kfFrames}
 .respira{transform-box:fill-box;transform-origin:bottom center;animation:respira 3s ease-in-out infinite}
 @keyframes respira{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.025)}}
+.nuvem{animation-name:nuvem;animation-timing-function:linear;animation-iteration-count:infinite}
+@keyframes nuvem{from{transform:translateX(0)}to{transform:translateX(${W + 320}px)}}
+.brilha{transform-box:fill-box;transform-origin:center;animation-name:brilha;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
+@keyframes brilha{0%,100%{opacity:.25;transform:scale(.6)}50%{opacity:1;transform:scale(1.15)}}
+.lua{transform-box:fill-box;transform-origin:center;animation:lua 5s ease-in-out infinite}
+@keyframes lua{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
+.petala{animation-name:petala;animation-timing-function:linear;animation-iteration-count:infinite}
+@keyframes petala{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(-30px,70px)}50%{transform:translate(10px,150px)}75%{transform:translate(-25px,230px)}100%{transform:translate(5px,330px)}}
 .planta{transform-box:fill-box;transform-origin:bottom center;animation:abana 4s ease-in-out infinite}
 @keyframes abana{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 .luz{animation-name:pisca;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
 @keyframes pisca{0%,100%{opacity:.15}50%{opacity:.95}}
-@media (prefers-reduced-motion:reduce){.anda,.pose,.boia,.respira,.planta,.luz{animation:none}.pose{opacity:0}.pose:first-child{opacity:1}}
+@media (prefers-reduced-motion:reduce){.anda,.pose,.boia,.respira,.planta,.luz,.f,.nuvem,.brilha,.lua,.petala{animation:none}.pose{opacity:0}.pose:first-child{opacity:1}}
 </style>
-<defs><clipPath id="cantos"><rect width="${W}" height="${H}" rx="14"/></clipPath></defs>
+<defs><radialGradient id="brilho"><stop offset="0" stop-color="#fff4c4" stop-opacity=".55"/><stop offset="1" stop-color="#fff4c4" stop-opacity="0"/></radialGradient><clipPath id="cantos"><rect width="${W}" height="${H}" rx="14"/></clipPath></defs>
 <g clip-path="url(#cantos)">
 <image href="${fundo}" x="0" y="0" width="${W}" height="${H}"/>
+${nuvens}
+${extras}
 ${pirilampos}
 ${plantas}
-<g class="anda">${poses.map(sprite).join('')}</g>
+<g class="anda">${corpoPoses}</g>
 </g>
 </svg>`;
 }
