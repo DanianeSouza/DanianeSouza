@@ -1,6 +1,6 @@
-<!-- Gerado por generator/readme_curto.py -->
+<!-- README editado à mão. Os títulos em pixel são gerados por generator/titulos_pixel.py -->
 
-<h1 align="center"><img src="assets/readme/nome-pixel.svg" alt="Daniane Souza"></h1>
+<p align="center"><img src="assets/readme/nome-pixel.svg" alt="Daniane Souza"></p>
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/DanianeSouza/DanianeSouza/output/mundo.svg" width="100%" alt="Pixel art · GitHub contributions">
@@ -9,7 +9,7 @@
 <details open>
 <summary><h2>Sobre mim · Português</h2></summary>
 
-<h3 align="center">Desenvolvedora de Software Júnior</h3>
+<p align="center"><img src="assets/readme/cargo-pt.svg" alt="Desenvolvedora de Software Júnior"></p>
 
 <p align="center"><strong>Porto, Portugal · À procura de estágio curricular em 2027</strong></p>
 
@@ -27,7 +27,7 @@ Estudo **Desenvolvimento de Software (CTeSP) no ISTEC Porto** e faço aplicaçõ
 
 Sou brasileira e vivo no Porto desde 2022. Falo português e espanhol e estou a melhorar o meu inglês.
 
-### Tecnologias com que trabalho
+<h3 align="center"><img src="assets/readme/tecnologias-pt.svg" alt="Tecnologias com que trabalho"></h3>
 
 | Área | Tecnologias |
 | --- | --- |
@@ -53,7 +53,7 @@ No meu [portfólio](https://danianesouza.github.io/) conto como desenvolvi os me
 <details>
 <summary><h2>About me · English</h2></summary>
 
-<h3 align="center">Junior Software Developer</h3>
+<p align="center"><img src="assets/readme/cargo-en.svg" alt="Junior Software Developer"></p>
 
 <p align="center"><strong>Porto, Portugal · Seeking an internship as part of my course in 2027</strong></p>
 
@@ -71,7 +71,7 @@ I’m studying **Software Development (CTeSP) at ISTEC Porto** and building web,
 
 I’m Brazilian and have lived in Porto since 2022. I speak Portuguese and Spanish, and I’m improving my English.
 
-### Technologies I work with
+<h3 align="center"><img src="assets/readme/tecnologias-en.svg" alt="Technologies I work with"></h3>
 
 | Area | Technologies |
 | --- | --- |
@@ -97,7 +97,7 @@ I share how I built my projects in my [portfolio](https://danianesouza.github.io
 <details>
 <summary><h2>Sobre mí · Español</h2></summary>
 
-<h3 align="center">Desarrolladora de Software Júnior</h3>
+<p align="center"><img src="assets/readme/cargo-es.svg" alt="Desarrolladora de Software Júnior"></p>
 
 <p align="center"><strong>Oporto, Portugal · Busco prácticas curriculares en 2027</strong></p>
 
@@ -115,7 +115,7 @@ Estudio **Desarrollo de Software (CTeSP) en ISTEC Porto** y desarrollo aplicacio
 
 Soy brasileña y vivo en Oporto desde 2022. Hablo portugués y español y estoy mejorando mi inglés.
 
-### Tecnologías con las que trabajo
+<h3 align="center"><img src="assets/readme/tecnologias-es.svg" alt="Tecnologías con las que trabajo"></h3>
 
 | Área | Tecnologías |
 | --- | --- |
