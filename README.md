@@ -19,6 +19,8 @@
   <a href="https://danianesouza.github.io/"><img src="https://img.shields.io/badge/Portf%C3%B3lio-A02F62?style=flat" alt="Portfólio" height="29"></a>
   &nbsp; <a href="https://danianesouza.github.io/assets/cv/CV_Daniane_Souza_PT.pdf"><img src="https://img.shields.io/badge/CV%20PT-6C405C?style=flat" alt="CV PT" height="29"></a>
   &nbsp; <a href="https://danianesouza.github.io/assets/cv/CV_Daniane_Souza_EN.pdf"><img src="https://img.shields.io/badge/CV%20EN-6C405C?style=flat" alt="CV EN" height="29"></a>
+  &nbsp; <a href="https://danianesouza.github.io/assets/cv/CV_Europass_Daniane_Souza_PT.pdf"><img src="https://img.shields.io/badge/Europass%20PT-914267?style=flat" alt="Europass PT" height="29"></a>
+  &nbsp; <a href="https://danianesouza.github.io/assets/cv/CV_Europass_Daniane_Souza_EN.pdf"><img src="https://img.shields.io/badge/Europass%20EN-914267?style=flat" alt="Europass EN" height="29"></a>
 </p>
 
 <p align="center"><a href="https://www.linkedin.com/in/danianesouza/">LinkedIn</a> · <a href="mailto:danianecrissouza99@gmail.com">Email</a></p>
@@ -63,6 +65,8 @@ No meu [portfólio](https://danianesouza.github.io/) conto como desenvolvi os me
   <a href="https://danianesouza.github.io/"><img src="https://img.shields.io/badge/Portfolio-A02F62?style=flat" alt="Portfolio" height="29"></a>
   &nbsp; <a href="https://danianesouza.github.io/assets/cv/CV_Daniane_Souza_PT.pdf"><img src="https://img.shields.io/badge/CV%20PT-6C405C?style=flat" alt="CV PT" height="29"></a>
   &nbsp; <a href="https://danianesouza.github.io/assets/cv/CV_Daniane_Souza_EN.pdf"><img src="https://img.shields.io/badge/CV%20EN-6C405C?style=flat" alt="CV EN" height="29"></a>
+  &nbsp; <a href="https://danianesouza.github.io/assets/cv/CV_Europass_Daniane_Souza_PT.pdf"><img src="https://img.shields.io/badge/Europass%20PT-914267?style=flat" alt="Europass PT" height="29"></a>
+  &nbsp; <a href="https://danianesouza.github.io/assets/cv/CV_Europass_Daniane_Souza_EN.pdf"><img src="https://img.shields.io/badge/Europass%20EN-914267?style=flat" alt="Europass EN" height="29"></a>
 </p>
 
 <p align="center"><a href="https://www.linkedin.com/in/danianesouza/">LinkedIn</a> · <a href="mailto:danianecrissouza99@gmail.com">Email</a></p>
@@ -107,6 +111,8 @@ I share how I built my projects in my [portfolio](https://danianesouza.github.io
   <a href="https://danianesouza.github.io/"><img src="https://img.shields.io/badge/Portafolio-A02F62?style=flat" alt="Portafolio" height="29"></a>
   &nbsp; <a href="https://danianesouza.github.io/assets/cv/CV_Daniane_Souza_PT.pdf"><img src="https://img.shields.io/badge/CV%20PT-6C405C?style=flat" alt="CV PT" height="29"></a>
   &nbsp; <a href="https://danianesouza.github.io/assets/cv/CV_Daniane_Souza_EN.pdf"><img src="https://img.shields.io/badge/CV%20EN-6C405C?style=flat" alt="CV EN" height="29"></a>
+  &nbsp; <a href="https://danianesouza.github.io/assets/cv/CV_Europass_Daniane_Souza_PT.pdf"><img src="https://img.shields.io/badge/Europass%20PT-914267?style=flat" alt="Europass PT" height="29"></a>
+  &nbsp; <a href="https://danianesouza.github.io/assets/cv/CV_Europass_Daniane_Souza_EN.pdf"><img src="https://img.shields.io/badge/Europass%20EN-914267?style=flat" alt="Europass EN" height="29"></a>
 </p>
 
 <p align="center"><a href="https://www.linkedin.com/in/danianesouza/">LinkedIn</a> · <a href="mailto:danianecrissouza99@gmail.com">Correo electrónico</a></p>
