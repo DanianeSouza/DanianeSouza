@@ -1,6 +1,6 @@
 <!-- Gerado por generator/readme_assets.py: edita os textos lá e corre o script (não edites este ficheiro à mão). -->
 <h1 align="center">Daniane Souza</h1>
-<p align="center">Junior Software Developer, Porto, Portugal. <a href="https://www.linkedin.com/in/daniane-souza-951142231/">LinkedIn</a></p>
+<p align="center">Junior Software Developer, Porto, Portugal. <a href="https://www.linkedin.com/in/danianesouza/">LinkedIn</a></p>
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/DanianeSouza/DanianeSouza/output/mundo.svg" alt="Daniane Souza: pixel art world built from my GitHub contributions" width="100%">
