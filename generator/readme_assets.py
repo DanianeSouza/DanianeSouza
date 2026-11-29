@@ -670,6 +670,12 @@ if __name__ == '__main__':
             df = ferramentas(l, m)
             cartoes = [cartao(l, m, chave, nome, p, cor, stack) for chave, nome, p, cor, stack, _, _ in PROJETOS]
         corpos[l] = corpo(l, df, cartoes, COM)
-    destino = RAIZ / 'README.md'
-    destino.write_text(readme(corpos), encoding='utf-8')
-    print('escrito README.md', 'com cartões e estatísticas' if COM else 'com destaques e sem estatísticas')
+    # O README passou a ser curto (cartão de visita); os projetos explicados estão no portfólio.
+    # Para voltar ao README longo, com cartões e estatísticas, corre com --longo.
+    if '--longo' in sys.argv:
+        (RAIZ / 'README.md').write_text(readme(corpos), encoding='utf-8')
+        print('escrito README.md longo', 'com cartões e estatísticas' if COM else 'com destaques e sem estatísticas')
+    else:
+        import readme_curto
+        (RAIZ / 'README.md').write_text(readme_curto.readme(), encoding='utf-8')
+        print('escrito README.md (versão curta)')
